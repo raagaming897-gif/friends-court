@@ -7,509 +7,882 @@
 <title>FRIENDS COURT | Courtroom</title>
 
 <style>
-:root{
-  --bg:#10091f;
-  --panel:#211538;
-  --panel2:#2c1c46;
-  --gold:#ffc94a;
-  --gold2:#ffdf83;
-  --white:#fff;
-  --muted:#c5b9d8;
-  --border:rgba(255,201,74,.25);
-  --green:#48d597;
-  --red:#ff7777;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:radial-gradient(circle at top,#34204f 0,#160d2b 42%,#0e081a 100%);
-  color:var(--white);
-  min-height:100vh;
+body{margin:0;background:#10091f;color:#fff;font-family:Arial,sans-serif}
+header{background:#21133b;border-bottom:2px solid #d6a83e;padding:16px}
+.top{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:900;color:#f5c653}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#ffd15b}
+.container{max-width:1100px;margin:24px auto;padding:0 14px}
+.hero{padding:35px 16px;text-align:center;background:linear-gradient(135deg,#402365,#1a1030);border:2px solid #d6a83e;border-radius:18px;margin-bottom:20px}
+.hero h1{color:#ffd15b;font-size:30px;margin:0 0 10px}
+.hero p{color:#ded5e8;margin:0;line-height:1.6}
+.card{background:#1c1430;border:1px solid #594276;border-radius:15px;padding:17px;margin-bottom:17px}
+h2{font-size:19px;color:#ffd15b;margin:0 0 15px}
+h3{font-size:16px;color:#ffd15b}
+input,textarea,select{width:100%;padding:13px;border:1px solid #70578f;border-radius:9px;background:#10091f;color:white;font-size:14px;margin:6px 0 12px}
+textarea{min-height:100px;resize:vertical}
+button{padding:11px 15px;border:0;border-radius:9px;background:#eab943;color:#211332;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#44325e;color:white}
+button.danger{background:#a83d4c;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.case{background:#251a3b;border:1px solid #654a83;border-radius:13px;padding:15px;margin:12px 0}
+.case-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.case-id{color:#ffd15b;font-size:12px;font-weight:bold;background:#44315d;padding:7px 10px;border-radius:7px}
+.status{font-size:11px;padding:6px 9px;border-radius:20px;background:#44315d;color:#ffd15b}
+.status.live{background:#164b37;color:#8df2bd}
+.status.pending{background:#59401a;color:#ffdc80}
+.case h3{margin:14px 0 8px;color:white}
+.small{font-size:12px;color:#b9abc9;line-height:1.6}
+.person{display:flex;align-items:center;gap:10px;background:#160e27;border-radius:10px;padding:10px;margin:7px 0}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid #d6a83e;object-fit:cover;background:#44315d;flex-shrink:0}
+.person-info{min-width:0}
+.person-info strong{display:block;overflow-wrap:anywhere}
+.empty{text-align:center;color:#b9abc9;padding:20px 8px}
+#roomSection{display:none}
+.room-title{text-align:center;padding:17px;background:linear-gradient(135deg,#38205f,#1b112e);border:1px solid #9a7339;border-radius:12px}
+.room-title h2{font-size:24px}
+.participant-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.participant{background:#171025;border:1px solid #55416d;border-radius:12px;padding:13px;text-align:center}
+.participant .avatar{width:58px;height:58px}
+.participant strong{display:block;margin-top:6px;font-size:13px}
+.participant span{font-size:11px;color:#d8b75f}
+.audience-box{background:#171025;padding:14px;border:1px solid #55416d;border-radius:12px;margin-top:10px}
+.audience-count{color:#ffd15b;font-size:14px;font-weight:bold}
+.timer{font-size:21px;color:#ffd15b;font-weight:bold;text-align:center;margin:10px}
+.chatbox{height:330px;overflow-y:auto;background:#10091f;border-radius:10px;padding:12px;margin:12px 0}
+.message{background:#35254e;padding:10px 12px;border-radius:11px;margin:8px 0;max-width:90%;overflow-wrap:anywhere}
+.message.mine{background:#70501f;margin-left:auto}
+.message .meta{font-size:10px;color:#d8c7e9;margin-bottom:5px}
+.message .role{color:#ffd15b;font-weight:bold}
+.message.witness{border-left:3px solid #5bb9e7}
+.message.judge{border-left:3px solid #eab943}
+.message.statement{border-left:3px solid #9bd18c}
+.message-text{white-space:pre-wrap;font-size:14px;line-height:1.6}
+.room-info{background:#171025;border-radius:10px;padding:12px;margin:12px 0;line-height:1.8;font-size:13px}
+.notice{color:#c3b5d3;font-size:12px;line-height:1.7}
+footer{text-align:center;padding:25px;color:#9586a7;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ .participant-grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:25px}
 }
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(20,12,37,.96);
-  border-bottom:1px solid var(--border);
-  padding:14px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;flex-wrap:wrap;
-  backdrop-filter:blur(12px);
-}
-.brand{font-size:20px;font-weight:900;color:var(--gold)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{
-  color:#eee;text-decoration:none;padding:9px 12px;
-  border-radius:9px;font-size:13px;font-weight:bold
-}
-nav a:hover,nav a.active{background:#49315f;color:var(--gold)}
-main{width:min(1100px,92%);margin:28px auto 60px}
-.hero{
-  text-align:center;padding:35px 18px;margin-bottom:24px;
-  background:linear-gradient(135deg,#392354,#211435);
-  border:1px solid var(--border);border-radius:22px;
-  box-shadow:0 15px 40px #0004;
-}
-.hero .symbol{font-size:42px}
-.hero h1{color:var(--gold);font-size:clamp(27px,5vw,42px);margin:8px 0}
-.hero p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.panel{
-  background:linear-gradient(145deg,#291b40,#1b112d);
-  border:1px solid var(--border);border-radius:18px;
-  padding:22px;margin-bottom:18px;
-  box-shadow:0 10px 28px #0003;
-}
-.panel h2{font-size:20px;color:var(--gold);margin:0 0 17px}
-label{display:block;font-size:13px;color:var(--gold2);margin:13px 0 7px}
-input,textarea{
-  width:100%;padding:13px 14px;border-radius:10px;
-  border:1px solid #57436d;background:#120b20;
-  color:white;font:inherit;outline:none;
-}
-input:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:115px;resize:vertical}
-button{
-  border:0;border-radius:10px;padding:12px 17px;
-  background:linear-gradient(135deg,#ffdc78,#ffb928);
-  color:#281638;font-weight:900;font-size:14px;
-  cursor:pointer;margin-top:13px;
-}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:#49315f;color:white}
-.danger{background:#873b50;color:white}
-.full{width:100%}
-.status{margin:12px 0;color:var(--muted);font-size:13px;line-height:1.6}
-.case{
-  background:#170f27;border:1px solid #49345e;
-  border-radius:13px;padding:15px;margin:12px 0;
-}
-.case h3{margin:0 0 8px;color:var(--gold);font-size:17px}
-.case p{color:#ddd2e9;line-height:1.6;margin:7px 0;font-size:14px}
-.meta{font-size:12px;color:#b9a9cf}
-.tag{
-  display:inline-block;padding:5px 9px;border-radius:20px;
-  background:#49315f;color:var(--gold2);font-size:11px;
-  margin:5px 5px 0 0
-}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.row input{flex:1;min-width:180px}
-.empty{color:var(--muted);text-align:center;padding:18px}
-#messageArea{display:none}
-#messages{
-  max-height:260px;overflow:auto;background:#120b20;
-  border-radius:12px;padding:10px;margin:12px 0;
-}
-.message{padding:9px 11px;border-bottom:1px solid #352447}
-.message strong{color:var(--gold2);font-size:13px}
-.message p{margin:5px 0;color:#eee;line-height:1.5;overflow-wrap:anywhere}
-footer{text-align:center;color:#9c8bad;padding:25px;font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}header{justify-content:center}nav{justify-content:center}}
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="brand">⚖ FRIENDS COURT</div>
+ <div class="top">
+  <div class="logo">⚖ FRIENDS COURT</div>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="courtroom.html" class="active">Courtroom</a>
-    <a href="verdicts.html">Verdicts</a>
-    <a href="profile.html">Profile</a>
+   <a href="index.html">Home</a>
+   <a href="courtroom.html">Courtroom</a>
+   <a href="verdicts.html">Verdicts</a>
+   <a href="friends.html">Friends</a>
+   <a href="profile.html">Profile</a>
   </nav>
+ </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="symbol">🏛️⚖️</div>
-    <h1>THE COURTROOM</h1>
-    <p>মামলা দাখিল করো, মামলা খুঁজে দেখো এবং আদালতের আলোচনায় অংশ নাও।</p>
-  </section>
+<main class="container">
 
-  <div class="grid">
-    <section class="panel">
-      <h2>📜 নতুন মামলা দাখিল</h2>
-      <form id="caseForm">
-        <label for="caseTitle">মামলার শিরোনাম</label>
-        <input id="caseTitle" maxlength="120" required placeholder="মামলার নাম লিখো">
+<section class="hero">
+ <h1>⚖ THE ROYAL COURTROOM</h1>
+ <p>Every Case Has A Story. Every Story Deserves A Hearing.</p>
+</section>
 
-        <label for="defendantInput">অভিযুক্তের Username অথবা Public ID</label>
-        <input id="defendantInput" required placeholder="সদস্যের Username / Public ID">
-        <div class="status" id="memberStatus">মামলা দাখিলের আগে অভিযুক্ত সদস্যের পরিচয় যাচাই করা হবে।</div>
+<!-- CASE FILING -->
+<section class="card" id="filingSection">
+ <h2>📜 File A New Case</h2>
 
-        <label for="caseDescription">মামলার বিস্তারিত</label>
-        <textarea id="caseDescription" maxlength="2000" required placeholder="কী ঘটেছে, বিস্তারিত লিখো..."></textarea>
+ <label>মামলার শিরোনাম</label>
+ <input id="caseTitle" maxlength="120" placeholder="যেমন: বন্ধুর সঙ্গে অন্যায় আচরণ">
 
-        <button class="full" id="submitCase" type="submit">⚖ মামলা দাখিল করো</button>
-      </form>
-      <div class="status" id="formStatus"></div>
-    </section>
+ <label>মামলাকারী</label>
+ <div class="person">
+  <div class="avatar" style="display:grid;place-items:center">👤</div>
+  <div class="person-info">
+   <strong id="plaintiffName">Loading...</strong>
+   <span class="small">তুমি নিজেই মামলাকারী হবে</span>
+  </div>
+ </div>
 
-    <section class="panel">
-      <h2>🔎 মামলা খুঁজে দেখো</h2>
-      <label for="searchInput">শিরোনাম বা সদস্যের নাম দিয়ে সার্চ</label>
-      <div class="row">
-        <input id="searchInput" placeholder="মামলা খুঁজো...">
-        <button type="button" id="searchButton">Search</button>
-      </div>
-      <p class="status">এখানে প্রকাশিত মামলাগুলো এবং তোমার নিজের দাখিল করা মামলাগুলো দেখানো হবে।</p>
-      <div id="searchStatus" class="status"></div>
-    </section>
+ <label>আসামির Username অথবা Public ID</label>
+ <input id="defendantInput" placeholder="আসামির Username / Public ID">
+ <button id="findDefendant">Find Defendant</button>
+ <div id="defendantResult" class="empty">প্রথমে আসামিকে খুঁজে নির্বাচন করো।</div>
+
+ <label>সম্পূর্ণ অভিযোগ</label>
+ <textarea id="caseDescription" maxlength="2000" placeholder="তোমার অভিযোগ বিস্তারিত লেখো..."></textarea>
+
+ <button id="submitCase" disabled>⚖ Submit Case</button>
+ <p class="notice">মামলা জমা দেওয়ার পর Judge-এর অনুমোদনের অপেক্ষায় থাকবে।</p>
+</section>
+
+<!-- CASE LIST -->
+<section class="grid">
+ <div class="card">
+  <h2>📩 My Cases</h2>
+  <div id="myCases"><div class="empty">Loading...</div></div>
+ </div>
+
+ <div class="card">
+  <h2>🏛 Courtroom Schedule</h2>
+  <div id="publicCases"><div class="empty">Loading...</div></div>
+ </div>
+</section>
+
+<!-- COURTROOM -->
+<section class="card" id="roomSection">
+
+ <div class="room-title">
+  <h2>👑 THE COURT IS IN SESSION</h2>
+  <div id="roomCaseId" class="case-id">CASE ID</div>
+  <h3 id="roomCaseTitle">Case Title</h3>
+  <div id="roomStatus" class="status">ROOM</div>
+ </div>
+
+ <div class="room-info" id="roomInfo"></div>
+
+ <h3 style="text-align:center">⚖ COURT PARTICIPANTS</h3>
+
+ <div class="participant-grid">
+
+  <div class="participant">
+   <img id="judgeAvatar" class="avatar" alt="Judge">
+   <strong id="judgeName">Chief Judge</strong>
+   <span>👑 JUDGE</span>
   </div>
 
-  <section class="panel">
-    <h2>📂 মামলার তালিকা</h2>
-    <div id="caseList"><div class="empty">মামলা লোড হচ্ছে...</div></div>
-  </section>
+  <div class="participant">
+   <img id="plaintiffAvatar" class="avatar" alt="Plaintiff">
+   <strong id="roomPlaintiff">Plaintiff</strong>
+   <span>📜 মামলাকারী</span>
+  </div>
 
-  <section class="panel" id="messageArea">
-    <h2>💬 Courtroom Messages</h2>
-    <div id="activeCaseInfo" class="status"></div>
-    <div id="messages"><div class="empty">মেসেজ লোড হচ্ছে...</div></div>
-    <form id="messageForm">
-      <label for="messageInput">বিচারক ও অংশগ্রহণকারীদের জন্য মেসেজ</label>
-      <textarea id="messageInput" maxlength="1000" required placeholder="তোমার বক্তব্য লিখো..."></textarea>
-      <button type="submit" class="full">মেসেজ পাঠাও</button>
-    </form>
-    <button type="button" class="secondary full" id="closeMessages">বন্ধ করো</button>
-  </section>
+  <div class="participant">
+   <img id="defendantAvatar" class="avatar" alt="Defendant">
+   <strong id="roomDefendant">Defendant</strong>
+   <span>⚖ আসামি</span>
+  </div>
+
+  <div class="participant">
+   <div class="avatar" style="display:inline-grid;place-items:center">👥</div>
+   <strong id="audienceLabel">Audience</strong>
+   <span>👥 দর্শক ও সাক্ষী</span>
+  </div>
+
+ </div>
+
+ <div class="audience-box">
+  <div class="audience-count">👥 Audience Gallery</div>
+  <p class="small">দর্শকরা রুমে যোগ দিয়ে আলোচনা দেখতে এবং সাক্ষ্য দিতে পারবে।</p>
+ </div>
+
+ <div class="card" style="margin-top:17px;background:#211638">
+  <h2>💬 Court Discussion & Witness Box</h2>
+  <p class="notice">
+   মামলাকারী ও আসামি নিজেদের বক্তব্য দিতে পারবে।
+   দর্শকরা সাক্ষী হিসেবে তাদের বক্তব্য জমা দিতে পারবে।
+   Judge পুরো আলোচনা পর্যবেক্ষণ করবেন।
+  </p>
+
+  <div class="chatbox" id="messages">
+   <div class="empty">Loading messages...</div>
+  </div>
+
+  <div id="messageControls">
+   <label id="messageLabel">তোমার বক্তব্য</label>
+   <textarea id="messageInput" maxlength="1000" placeholder="এখানে বক্তব্য লেখো..."></textarea>
+   <button id="sendMessage">Send To Court ➤</button>
+  </div>
+
+  <div id="roomClosedNotice" class="empty hidden">
+   🔒 এই Courtroom বন্ধ। নতুন বক্তব্য পাঠানো যাচ্ছে না।
+  </div>
+ </div>
+
+ <button class="secondary" id="leaveRoom">← Back To Courtroom List</button>
+
+</section>
+
+<p class="notice">
+  নিরাপত্তা: অনুমতি ছাড়া অন্যের পরিচয়ে প্রবেশ করা যাবে না।
+  প্রকৃত প্রবেশাধিকার Firebase Rules দ্বারা যাচাই করা হবে।
+</p>
+
 </main>
 
 <footer>FRIENDS COURT · Created by Rakan Ahmed Yazen</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import {
-  getAuth,onAuthStateChanged
+ getAuth,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import {
-  getFirestore,collection,doc,getDoc,getDocs,query,where,
-  addDoc,serverTimestamp,orderBy,limit
+ getFirestore,collection,doc,getDoc,getDocs,
+ query,where,addDoc,serverTimestamp,onSnapshot,
+ orderBy,limit
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
-  authDomain: "friends-court.firebaseapp.com",
-  projectId: "friends-court",
-  storageBucket: "friends-court.firebasestorage.app",
-  messagingSenderId: "895639333622",
-  appId: "1:895639333622:web:f6b6d7cacacd124eb4dad7",
-  measurementId: "G-F1SSNTLWDX"
+const firebaseConfig={
+ apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
+ authDomain:"friends-court.firebaseapp.com",
+ projectId:"friends-court",
+ storageBucket:"friends-court.firebasestorage.app",
+ messagingSenderId:"895639333622",
+ appId:"1:895639333622:web:f6b6d7cacacd124eb4dad7",
+ measurementId:"G-F1SSNTLWDX"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let currentUser = null;
-let currentProfile = null;
-let allCases = [];
-let activeCaseId = null;
-let messageListenerTimer = null;
+const ADMIN_UID="ndotpn7ZfCbUcbeHwXnXh8gQFAH3";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
+let user=null;
+let myProfile=null;
+let selectedDefendant=null;
+let activeCase=null;
+let activeRole=null;
+let messageUnsubscribe=null;
+let currentRoomUnsubscribe=null;
+let knownCases=[];
+let timeInterval=null;
+
+const publicStatuses=["approved","upcoming","live","closed"];
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function showStatus(id,text){
-  $(id).textContent = text;
+function isJudge(){
+ return user && user.uid===ADMIN_UID;
 }
 
-onAuthStateChanged(auth, async user => {
-  if(!user){
-    location.href = "login.html";
-    return;
+function getDate(value){
+ if(!value)return null;
+ try{
+  return value.toDate?value.toDate():new Date(value);
+ }catch{return null;}
+}
+
+function showDate(value){
+ const d=getDate(value);
+ if(!d||isNaN(d.getTime()))return "Not scheduled";
+ return d.toLocaleString("bn-BD",{
+  day:"numeric",month:"short",year:"numeric",
+  hour:"numeric",minute:"2-digit"
+ });
+}
+
+function isRoomOpen(data){
+ const now=Date.now();
+ const start=getDate(data.roomOpenAt);
+ const end=getDate(data.roomCloseAt);
+
+ return !!(
+  data.status==="live" &&
+  start && end &&
+  now>=start.getTime() &&
+  now<end.getTime()
+ );
+}
+
+function isRoomEnded(data){
+ const end=getDate(data.roomCloseAt);
+ return !!(end && Date.now()>=end.getTime());
+}
+
+function roleOf(data){
+ if(isJudge())return "judge";
+ if(data.plaintiffId===user.uid)return "plaintiff";
+ if(data.defendantId===user.uid)return "defendant";
+ if(data.status==="approved"||
+    data.status==="upcoming"||
+    data.status==="live"||
+    data.status==="closed")return "audience";
+ return null;
+}
+
+async function getProfile(uid){
+ if(!uid)return null;
+ try{
+  const snap=await getDoc(doc(db,"users",uid));
+  return snap.exists()?snap.data():null;
+ }catch(error){
+  console.error(error);
+  return null;
+ }
+}
+
+function setAvatar(id,profile){
+ const el=$(id);
+ const url=profile?.profilePicture||profile?.photoURL||"";
+ if(url){
+  el.src=url;
+  el.style.display="inline-block";
+ }else{
+  el.removeAttribute("src");
+  el.style.display="none";
+ }
+}
+
+function makeCaseId(){
+ return "FC-"+Date.now().toString().slice(-8);
+}
+
+async function initializePage(){
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(!snap.exists()){
+   alert("তোমার Profile পাওয়া যায়নি।");
+   return;
   }
 
-  currentUser = user;
+  myProfile=snap.data();
+  $("plaintiffName").textContent=myProfile.username||"Member";
 
-  try{
-    const profileSnap = await getDoc(doc(db,"users",user.uid));
-    if(!profileSnap.exists()){
-      showStatus("formStatus","তোমার প্রোফাইল পাওয়া যায়নি। আবার লগইন করে চেষ্টা করো।");
-      return;
-    }
-
-    currentProfile = profileSnap.data();
-    await loadCases();
-  }catch(error){
-    console.error(error);
-    showStatus("searchStatus","ডেটা লোড করা যায়নি: " + error.message);
+  if(!isJudge()){
+   $("filingSection").style.display="block";
   }
-});
 
-async function findMember(identifier){
-  const value = identifier.trim();
-  if(!value) return null;
+  await loadCases();
+ }catch(error){
+  console.error(error);
+  alert("Profile Load করা যায়নি।");
+ }
 
-  let result = await getDocs(query(
-    collection(db,"users"),
-    where("username","==",value),
-    limit(1)
+}
+
+async function findDefendant(){
+ const term=$("defendantInput").value.trim();
+ const area=$("defendantResult");
+
+ selectedDefendant=null;
+ $("submitCase").disabled=true;
+
+ if(!term){
+  area.textContent="Username অথবা Public ID লিখো।";
+  return;
+ }
+
+ area.textContent="Searching...";
+
+ try{
+  let snap=await getDocs(query(
+   collection(db,"users"),
+   where("username","==",term),
+   limit(1)
   ));
 
-  if(result.empty){
-    result = await getDocs(query(
-      collection(db,"users"),
-      where("publicId","==",value),
-      limit(1)
-    ));
+  if(snap.empty){
+   snap=await getDocs(query(
+    collection(db,"users"),
+    where("publicId","==",term),
+    limit(1)
+   ));
   }
 
-  if(result.empty) return null;
+  if(snap.empty){
+   area.innerHTML='<div class="empty">Member পাওয়া যায়নি।</div>';
+   return;
+  }
 
-  const memberDoc = result.docs[0];
-  return {uid:memberDoc.id,...memberDoc.data()};
+  const member=snap.docs[0];
+  const data=member.data();
+
+  if(member.id===user.uid){
+   area.textContent="নিজেকে আসামি করা যাবে না।";
+   return;
+  }
+
+  selectedDefendant={
+   uid:member.id,
+   username:data.username||"Member",
+   publicId:data.publicId||""
+  };
+
+  const profile=await getProfile(member.id);
+  const photo=profile?.profilePicture||profile?.photoURL||"";
+
+  area.innerHTML=`
+   <div class="person">
+    ${photo
+     ?`<img class="avatar" src="${escapeHTML(photo)}" alt="">`
+     :`<div class="avatar" style="display:grid;place-items:center">👤</div>`}
+    <div class="person-info">
+     <strong>${escapeHTML(data.username||"Member")}</strong>
+     <span class="small">Public ID: ${escapeHTML(data.publicId||"N/A")}</span>
+     <div class="status">✓ Selected Defendant</div>
+    </div>
+   </div>`;
+
+  $("submitCase").disabled=false;
+
+ }catch(error){
+  console.error(error);
+  area.textContent="Member Search করা যায়নি।";
+  alert("Firebase Rules পরীক্ষা করতে হবে।");
+ }
 }
 
-$("caseForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+async function submitCase(){
+ if(!selectedDefendant)return;
 
-  if(!currentUser || !currentProfile) return;
+ const title=$("caseTitle").value.trim();
+ const description=$("caseDescription").value.trim();
 
-  const title = $("caseTitle").value.trim();
-  const defendantInput = $("defendantInput").value.trim();
-  const description = $("caseDescription").value.trim();
+ if(!title||!description){
+  alert("মামলার শিরোনাম ও অভিযোগ লিখো।");
+  return;
+ }
 
-  if(!title || !defendantInput || !description) return;
+ $("submitCase").disabled=true;
 
-  $("submitCase").disabled = true;
-  showStatus("formStatus","অভিযুক্ত সদস্য খোঁজা হচ্ছে...");
+ try{
+  const newCase={
+   caseId:makeCaseId(),
+   title,
+   plaintiff:myProfile.username||"Member",
+   plaintiffId:user.uid,
+   defendant:selectedDefendant.username,
+   defendantId:selectedDefendant.uid,
+   description,
+   judgeId:ADMIN_UID,
+   allowedUids:[user.uid,selectedDefendant.uid,ADMIN_UID],
+   status:"pending",
+   createdBy:user.uid,
+   createdAt:serverTimestamp(),
+   roomOpenAt:null,
+   roomCloseAt:null
+  };
 
-  try{
-    const defendant = await findMember(defendantInput);
+  await addDoc(collection(db,"cases"),newCase);
 
-    if(!defendant){
-      showStatus("formStatus","এই Username বা Public ID-তে কোনো সদস্য পাওয়া যায়নি।");
-      return;
-    }
+  alert("মামলা জমা হয়েছে! Judge-এর অনুমোদনের অপেক্ষায় থাকো।");
 
-    if(defendant.uid === currentUser.uid){
-      showStatus("formStatus","নিজের বিরুদ্ধে নিজে মামলা করা যাবে না।");
-      return;
-    }
+  $("caseTitle").value="";
+  $("caseDescription").value="";
+  $("defendantInput").value="";
+  $("defendantResult").textContent="প্রথমে আসামিকে খুঁজে নির্বাচন করো।";
+  selectedDefendant=null;
 
-    await addDoc(collection(db,"cases"),{
-      title,
-      plaintiff: currentProfile.username || "Member",
-      plaintiffId: currentProfile.publicId || "",
-      defendant: defendant.username || "Member",
-      defendantId: defendant.uid,
-      description,
-      status:"pending",
-      createdBy:currentUser.uid,
-      allowedUids:[defendant.uid],
-      createdAt:serverTimestamp()
-    });
+  await loadCases();
 
-    $("caseForm").reset();
-    showStatus("formStatus","মামলা সফলভাবে দাখিল হয়েছে! বিচারকের অনুমোদনের অপেক্ষায় আছে।");
-    await loadCases();
+ }catch(error){
+  console.error(error);
+  alert("মামলা জমা হয়নি। Firebase Rules আপডেট প্রয়োজন হতে পারে।");
+ }finally{
+  $("submitCase").disabled=false;
+ }
+}
 
-  }catch(error){
-    console.error(error);
-    showStatus("formStatus","মামলা দাখিল করা যায়নি: " + error.message);
-  }finally{
-    $("submitCase").disabled = false;
+function statusLabel(data){
+ if(data.status==="pending")return "Pending Review";
+ if(data.status==="rejected")return "Rejected";
+ if(data.status==="closed"||isRoomEnded(data))return "Room Closed";
+ if(data.status==="live"&&isRoomOpen(data))return "LIVE";
+ if(data.status==="live")return "Waiting For Schedule";
+ if(data.status==="upcoming"||data.status==="approved")return "Upcoming";
+ return data.status||"Unknown";
+}
+
+function renderCaseCard(item,own=false){
+ const data=item.data;
+ const role=roleOf(data);
+
+ const div=document.createElement("div");
+ div.className="case";
+
+ const scheduled=data.roomOpenAt&&data.roomCloseAt;
+
+ let action="";
+
+ if(data.status==="pending"){
+  action='<div class="small">Judge-এর অনুমোদনের অপেক্ষায়</div>';
+ }else if(data.status==="rejected"){
+  action='<div class="small">এই মামলা গ্রহণ করা হয়নি।</div>';
+ }else if(role==="judge"||role==="plaintiff"||role==="defendant"||role==="audience"){
+  if(data.status==="closed"||isRoomEnded(data)){
+   action='<button class="openRoom secondary">View Closed Room</button>';
+  }else if(isRoomOpen(data)){
+   action='<button class="openRoom">🚪 Join Courtroom</button>';
+  }else{
+   action='<button class="openRoom secondary">View Room Details</button>';
   }
-});
+ }
+
+ div.innerHTML=`
+  <div class="case-head">
+   <span class="case-id">${escapeHTML(data.caseId||item.id)}</span>
+   <span class="status ${data.status==="live"?"live":data.status==="pending"?"pending":""}">
+    ${escapeHTML(statusLabel(data))}
+   </span>
+  </div>
+  <h3>${escapeHTML(data.title||"Untitled Case")}</h3>
+  <div class="small">
+   📜 মামলাকারী: ${escapeHTML(data.plaintiff||"Unknown")}<br>
+   ⚖ আসামি: ${escapeHTML(data.defendant||"Unknown")}<br>
+   📅 জমা: ${escapeHTML(showDate(data.createdAt))}<br>
+   🕒 রুম খোলার সময়: ${escapeHTML(showDate(data.roomOpenAt))}<br>
+   🔒 রুম বন্ধের সময়: ${escapeHTML(showDate(data.roomCloseAt))}
+  </div>
+  <div style="margin-top:12px">${action}</div>
+ `;
+
+ const button=div.querySelector(".openRoom");
+ if(button){
+  button.onclick=()=>openRoom(item);
+ }
+
+ return div;
+}
 
 async function loadCases(){
-  $("caseList").innerHTML = '<div class="empty">মামলা লোড হচ্ছে...</div>';
+ $("myCases").innerHTML='<div class="empty">Loading...</div>';
+ $("publicCases").innerHTML='<div class="empty">Loading...</div>';
 
-  try{
-    const ownQuery = query(
-      collection(db,"cases"),
-      where("createdBy","==",currentUser.uid)
-    );
+ try{
+  let results=new Map();
 
-    const publicQuery = query(
-      collection(db,"cases"),
-      where("status","in",["approved","live","upcoming","closed"])
-    );
+  if(isJudge()){
+   const snap=await getDocs(query(
+    collection(db,"cases"),
+    orderBy("createdAt","desc"),
+    limit(100)
+   ));
 
-    const [ownSnap,publicSnap] = await Promise.all([
-      getDocs(ownQuery),
-      getDocs(publicQuery)
-    ]);
+   snap.forEach(d=>results.set(d.id,{id:d.id,data:d.data()}));
 
-    const caseMap = new Map();
+  }else{
+   const queries=[
+    query(collection(db,"cases"),where("createdBy","==",user.uid),limit(100)),
+    query(collection(db,"cases"),where("defendantId","==",user.uid),limit(100)),
+    query(collection(db,"cases"),where("status","in",publicStatuses),limit(100))
+   ];
 
-    ownSnap.forEach(item=>caseMap.set(item.id,{id:item.id,...item.data()}));
-    publicSnap.forEach(item=>caseMap.set(item.id,{id:item.id,...item.data()}));
+   const snaps=await Promise.all(queries.map(q=>getDocs(q)));
 
-    allCases = Array.from(caseMap.values()).sort((a,b)=>{
-      const at = a.createdAt?.toMillis?.() || 0;
-      const bt = b.createdAt?.toMillis?.() || 0;
-      return bt-at;
-    });
-
-    renderCases(allCases);
-    showStatus("searchStatus",`মোট ${allCases.length}টি মামলা পাওয়া গেছে।`);
-
-  }catch(error){
-    console.error(error);
-    $("caseList").innerHTML = '<div class="empty">মামলা লোড করা যায়নি। Firestore Rules পরীক্ষা করতে হবে।</div>';
-    showStatus("searchStatus",error.message);
-  }
-}
-
-function statusLabel(status){
-  const labels = {
-    pending:"বিচারকের অনুমোদনের অপেক্ষায়",
-    approved:"অনুমোদিত",
-    live:"লাইভ",
-    upcoming:"শিগগিরই শুরু হবে",
-    closed:"সমাপ্ত"
-  };
-  return labels[status] || status || "অজানা";
-}
-
-function renderCases(list){
-  if(!list.length){
-    $("caseList").innerHTML = '<div class="empty">এখনো কোনো মামলা পাওয়া যায়নি।</div>';
-    return;
+   snaps.forEach(snap=>{
+    snap.forEach(d=>results.set(d.id,{id:d.id,data:d.data()}));
+   });
   }
 
-  $("caseList").innerHTML = list.map(item=>{
-    const isMine = item.createdBy === currentUser.uid;
-    const canOpen = ["live","closed"].includes(item.status);
-    const date = item.createdAt?.toDate
-      ? item.createdAt.toDate().toLocaleString("bn-BD")
-      : "সময় পাওয়া যায়নি";
+  knownCases=Array.from(results.values());
 
-    return `
-      <article class="case">
-        <h3>${safe(item.title)}</h3>
-        <p>${safe(item.description)}</p>
-        <div class="meta">
-          বাদী: ${safe(item.plaintiff)} · অভিযুক্ত: ${safe(item.defendant)}
-        </div>
-        <div class="meta">তারিখ: ${safe(date)}</div>
-        <span class="tag">${safe(statusLabel(item.status))}</span>
-        ${isMine ? '<span class="tag">তোমার দাখিল করা মামলা</span>' : ""}
-        ${canOpen ? `<button type="button" class="secondary" data-open-case="${safe(item.id)}">আদালতের আলোচনা দেখো</button>` : ""}
-      </article>
-    `;
-  }).join("");
-
-  document.querySelectorAll("[data-open-case]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      openMessages(button.dataset.openCase);
-    });
+  knownCases.sort((a,b)=>{
+   const da=getDate(a.data.createdAt)?.getTime()||0;
+   const dbb=getDate(b.data.createdAt)?.getTime()||0;
+   return dbb-da;
   });
-}
 
-function searchCases(){
-  const term = $("searchInput").value.trim().toLowerCase();
-  const filtered = allCases.filter(item=>
-    String(item.title || "").toLowerCase().includes(term) ||
-    String(item.plaintiff || "").toLowerCase().includes(term) ||
-    String(item.defendant || "").toLowerCase().includes(term) ||
-    String(item.description || "").toLowerCase().includes(term)
+  const own=knownCases.filter(item=>
+   item.data.createdBy===user.uid||
+   item.data.defendantId===user.uid||
+   isJudge()
   );
-  renderCases(filtered);
-  showStatus("searchStatus",`${filtered.length}টি ফলাফল পাওয়া গেছে।`);
-}
 
-$("searchButton").addEventListener("click",searchCases);
-$("searchInput").addEventListener("input",searchCases);
+  const publicList=knownCases.filter(item=>
+   publicStatuses.includes(item.data.status)
+  );
 
-async function openMessages(caseId){
-  const selected = allCases.find(item=>item.id === caseId);
-  if(!selected) return;
+  $("myCases").innerHTML="";
+  $("publicCases").innerHTML="";
 
-  if(!["live","closed"].includes(selected.status)){
-    alert("এই মামলার আলোচনা এখনো চালু হয়নি।");
-    return;
+  if(own.length===0){
+   $("myCases").innerHTML='<div class="empty">তোমার কোনো মামলা নেই।</div>';
+  }else{
+   own.forEach(item=>$("myCases").appendChild(renderCaseCard(item,true)));
   }
 
-  activeCaseId = caseId;
-  $("messageArea").style.display = "block";
-  $("activeCaseInfo").textContent = "মামলা: " + selected.title;
-  $("messages").innerHTML = '<div class="empty">মেসেজ লোড হচ্ছে...</div>';
-
-  if(messageListenerTimer) clearInterval(messageListenerTimer);
-
-  await loadMessages();
-  messageListenerTimer = setInterval(loadMessages,5000);
-  $("messageArea").scrollIntoView({behavior:"smooth"});
-}
-
-async function loadMessages(){
-  if(!activeCaseId) return;
-
-  try{
-    const messagesQuery = query(
-      collection(db,"cases",activeCaseId,"messages"),
-      orderBy("createdAt","asc"),
-      limit(100)
-    );
-
-    const snap = await getDocs(messagesQuery);
-
-    if(snap.empty){
-      $("messages").innerHTML = '<div class="empty">এখনো কোনো মেসেজ নেই।</div>';
-      return;
-    }
-
-    $("messages").innerHTML = snap.docs.map(item=>{
-      const data = item.data();
-      return `
-        <div class="message">
-          <strong>${safe(data.senderName || "Member")}</strong>
-          <p>${safe(data.text)}</p>
-        </div>
-      `;
-    }).join("");
-
-    $("messages").scrollTop = $("messages").scrollHeight;
-
-  }catch(error){
-    console.error(error);
-    $("messages").innerHTML = '<div class="empty">মেসেজ দেখা যাচ্ছে না। Firestore Rules পরীক্ষা করতে হবে।</div>';
+  if(publicList.length===0){
+   $("publicCases").innerHTML='<div class="empty">এখনো কোনো Public Courtroom নেই।</div>';
+  }else{
+   publicList.forEach(item=>$("publicCases").appendChild(renderCaseCard(item)));
   }
+
+ }catch(error){
+  console.error(error);
+  $("myCases").innerHTML='<div class="empty">মামলা লোড করা যায়নি। Firebase Rules বা Index পরীক্ষা করো।</div>';
+  $("publicCases").innerHTML='<div class="empty">Courtroom লোড করা যায়নি।</div>';
+ }
 }
 
-$("messageForm").addEventListener("submit",async event=>{
+async function openRoom(item){
+ const data=item.data;
+ const role=roleOf(data);
+
+ if(!role){
+  alert("এই রুমে প্রবেশের অনুমতি নেই।");
+  return;
+ }
+
+ activeCase=item;
+ activeRole=role;
+
+ $("roomSection").style.display="block";
+ $("filingSection").style.display="none";
+
+ $("roomCaseId").textContent="CASE ID: "+(data.caseId||item.id);
+ $("roomCaseTitle").textContent=data.title||"Court Case";
+
+ $("roomPlaintiff").textContent=data.plaintiff||"Plaintiff";
+ $("roomDefendant").textContent=data.defendant||"Defendant";
+ $("judgeName").textContent="Chief Judge";
+
+ $("roomInfo").innerHTML=`
+  <strong>Case Details</strong><br>
+  <b>অভিযোগ:</b> ${escapeHTML(data.description||"No description")}<br>
+  <b>তোমার ভূমিকা:</b> ${escapeHTML({
+   judge:"👑 Judge",
+   plaintiff:"📜 মামলাকারী",
+   defendant:"⚖ আসামি",
+   audience:"👥 দর্শক / সাক্ষী"
+  }[role])}<br>
+  <b>রুম খোলা:</b> ${escapeHTML(showDate(data.roomOpenAt))}<br>
+  <b>রুম বন্ধ:</b> ${escapeHTML(showDate(data.roomCloseAt))}
+ `;
+
+ const [judgeProfile,pProfile,dProfile]=await Promise.all([
+  getProfile(ADMIN_UID),
+  getProfile(data.plaintiffId),
+  getProfile(data.defendantId)
+ ]);
+
+ setAvatar("judgeAvatar",judgeProfile);
+ setAvatar("plaintiffAvatar",pProfile);
+ setAvatar("defendantAvatar",dProfile);
+
+ updateRoomStatus();
+ startRoomTimer();
+
+ $("roomSection").scrollIntoView({behavior:"smooth"});
+
+ if(currentRoomUnsubscribe)currentRoomUnsubscribe();
+
+ currentRoomUnsubscribe=onSnapshot(
+  doc(db,"cases",item.id),
+  async snap=>{
+   if(!snap.exists())return;
+
+   activeCase={id:snap.id,data:snap.data()};
+   updateRoomStatus();
+  },
+  error=>console.error(error)
+ );
+
+ loadMessages(item.id);
+}
+
+function updateRoomStatus(){
+ if(!activeCase)return;
+
+ const data=activeCase.data;
+ const open=isRoomOpen(data);
+ const ended=data.status==="closed"||isRoomEnded(data);
+
+ $("roomStatus").textContent=
+  ended?"ROOM CLOSED":open?"● LIVE":"UPCOMING";
+
+ $("roomStatus").className="status "+(open?"live":"");
+
+ let controlsAllowed=
+  open &&
+  ["judge","plaintiff","defendant","audience"].includes(activeRole);
+
+ $("messageControls").classList.toggle("hidden",!controlsAllowed);
+ $("roomClosedNotice").classList.toggle("hidden",controlsAllowed);
+
+ const label={
+  judge:"Judge-এর বক্তব্য",
+  plaintiff:"মামলাকারীর বক্তব্য",
+  defendant:"আসামির বক্তব্য",
+  audience:"📝 সাক্ষীর বক্তব্য"
+ };
+
+ $("messageLabel").textContent=label[activeRole]||"বক্তব্য";
+
+ if(!open&&!ended){
+  $("roomClosedNotice").textContent=
+   "⏳ রুম এখনো খোলেনি। নির্ধারিত সময়ে প্রবেশ ও বক্তব্য দেওয়া যাবে।";
+  $("roomClosedNotice").classList.remove("hidden");
+ }
+}
+
+function startRoomTimer(){
+ if(timeInterval)clearInterval(timeInterval);
+
+ timeInterval=setInterval(()=>{
+  if(!activeCase)return;
+  updateRoomStatus();
+ },1000);
+}
+
+function loadMessages(caseId){
+ if(messageUnsubscribe)messageUnsubscribe();
+
+ $("messages").innerHTML='<div class="empty">Loading Messages...</div>';
+
+ const q=query(
+  collection(db,"cases",caseId,"messages"),
+  orderBy("createdAt","asc"),
+  limit(300)
+ );
+
+ messageUnsubscribe=onSnapshot(q,snap=>{
+  const area=$("messages");
+  area.innerHTML="";
+
+  if(snap.empty){
+   area.innerHTML='<div class="empty">এখনো কোনো বক্তব্য নেই।</div>';
+   return;
+  }
+
+  snap.forEach(item=>{
+   const data=item.data();
+   const mine=data.senderId===user.uid;
+
+   const roleName={
+    judge:"👑 JUDGE",
+    plaintiff:"📜 PLAINTIFF",
+    defendant:"⚖ DEFENDANT",
+    audience:"👥 WITNESS"
+   }[data.senderRole]||"MEMBER";
+
+   const div=document.createElement("div");
+   div.className="message"+
+    (mine?" mine":"")+
+    (data.senderRole==="audience"?" witness":"")+
+    (data.senderRole==="judge"?" judge":"")+
+    (data.senderRole==="plaintiff"||data.senderRole==="defendant"?" statement":"");
+
+   div.innerHTML=`
+    <div class="meta">
+     <span class="role">${escapeHTML(roleName)}</span>
+     · ${escapeHTML(data.senderName||"Member")}
+    </div>
+    <div class="message-text">${escapeHTML(data.text||"")}</div>
+    <div class="meta">${escapeHTML(showDate(data.createdAt))}</div>
+   `;
+
+   area.appendChild(div);
+  });
+
+  area.scrollTop=area.scrollHeight;
+
+ },error=>{
+  console.error(error);
+  $("messages").innerHTML='<div class="empty">Messages লোড করা যায়নি। Firebase Rules আপডেট প্রয়োজন।</div>';
+ });
+}
+
+async function sendMessage(){
+ if(!activeCase)return;
+
+ const data=activeCase.data;
+
+ if(!isRoomOpen(data)){
+  alert("রুম এখন খোলা নেই।");
+  return;
+ }
+
+ const text=$("messageInput").value.trim();
+ if(!text)return;
+
+ if(text.length>1000){
+  alert("সর্বোচ্চ 1000 অক্ষর লেখা যাবে।");
+  return;
+ }
+
+ const senderRole=activeRole;
+
+ $("sendMessage").disabled=true;
+
+ try{
+  await addDoc(
+   collection(db,"cases",activeCase.id,"messages"),
+   {
+    senderId:user.uid,
+    senderName:myProfile.username||"Member",
+    senderRole,
+    text,
+    createdAt:serverTimestamp()
+   }
+  );
+
+  $("messageInput").value="";
+
+ }catch(error){
+  console.error(error);
+  alert("বক্তব্য পাঠানো যায়নি। Firebase Rules আপডেট করতে হবে।");
+ }finally{
+  $("sendMessage").disabled=false;
+ }
+}
+
+$("findDefendant").addEventListener("click",findDefendant);
+$("submitCase").addEventListener("click",submitCase);
+$("sendMessage").addEventListener("click",sendMessage);
+
+$("messageInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
   event.preventDefault();
-
-  if(!activeCaseId || !currentUser || !currentProfile) return;
-
-  const text = $("messageInput").value.trim();
-  if(!text) return;
-
-  const sendButton = $("messageForm").querySelector("button");
-  sendButton.disabled = true;
-
-  try{
-    await addDoc(collection(db,"cases",activeCaseId,"messages"),{
-      senderId:currentUser.uid,
-      senderName:currentProfile.username || "Member",
-      text,
-      createdAt:serverTimestamp()
-    });
-
-    $("messageInput").value = "";
-    await loadMessages();
-
-  }catch(error){
-    console.error(error);
-    alert("মেসেজ পাঠানো যায়নি। Firestore Rules পরীক্ষা করতে হবে।");
-  }finally{
-    sendButton.disabled = false;
-  }
+  sendMessage();
+ }
 });
 
-$("closeMessages").addEventListener("click",()=>{
-  $("messageArea").style.display = "none";
-  activeCaseId = null;
-  if(messageListenerTimer) clearInterval(messageListenerTimer);
+$("leaveRoom").addEventListener("click",()=>{
+ $("roomSection").style.display="none";
+ $("filingSection").style.display=isJudge()?"none":"block";
+
+ activeCase=null;
+ activeRole=null;
+
+ if(messageUnsubscribe){
+  messageUnsubscribe();
+  messageUnsubscribe=null;
+ }
+
+ if(currentRoomUnsubscribe){
+  currentRoomUnsubscribe();
+  currentRoomUnsubscribe=null;
+ }
+
+ if(timeInterval){
+  clearInterval(timeInterval);
+  timeInterval=null;
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
 });
+
+onAuthStateChanged(auth,async currentUser=>{
+ if(!currentUser){
+  location.replace("login.html");
+  return;
+ }
+
+ user=currentUser;
+ await initializePage();
+});
+
 </script>
 </body>
 </html>
