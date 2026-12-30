@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#160d2b">
-<title>FRIENDS COURT | Login</title>
+<title>FRIENDS COURT | Account</title>
 
 <style>
 *{box-sizing:border-box}
@@ -51,33 +51,30 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 
 <body>
-
 <div class="card">
  <div class="logo">⚖️</div>
  <h1>FRIENDS COURT</h1>
 
  <p class="subtitle">
   THE ROYAL COURT AWAITS YOU<br>
-  তোমার Google Account দিয়ে প্রবেশ করো
+  Google Account দিয়ে প্রবেশ করো
  </p>
 
  <div class="line"></div>
-
- <button class="signin" id="signInBtn">
-  <span class="g">G</span>
-  Sign In with Google
- </button>
 
  <button class="signup" id="signUpBtn">
   <span class="g">G</span>
   Sign Up with Google
  </button>
 
- <div id="status">তোমার পছন্দের অপশন নির্বাচন করো।</div>
+ <button class="signin" id="signInBtn">
+  <span class="g">G</span>
+  Log In with Google
+ </button>
 
- <div class="footer">
-  Created by Rakan Ahmed Yazen
- </div>
+ <div id="status">নতুন হলে Sign Up, আগে অ্যাকাউন্ট থাকলে Log In করো।</div>
+
+ <div class="footer">Created by Rakan Ahmed Yazen</div>
 </div>
 
 <script type="module">
@@ -89,7 +86,10 @@ import {
  getAuth,
  GoogleAuthProvider,
  signInWithPopup,
- onAuthStateChanged
+ signOut,
+ deleteUser,
+ onAuthStateChanged,
+ getAdditionalUserInfo
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -118,43 +118,41 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const provider=new GoogleAuthProvider();
-provider.setCustomParameters({
- prompt:"select_account"
-});
+provider.setCustomParameters({prompt:"select_account"});
 
-const signInBtn=document.getElementById("signInBtn");
 const signUpBtn=document.getElementById("signUpBtn");
+const signInBtn=document.getElementById("signInBtn");
 const statusBox=document.getElementById("status");
 
 let processing=false;
 
 function loading(message){
- signInBtn.disabled=true;
  signUpBtn.disabled=true;
+ signInBtn.disabled=true;
  statusBox.textContent=message;
 }
 
 function enableButtons(){
- signInBtn.disabled=false;
  signUpBtn.disabled=false;
+ signInBtn.disabled=false;
 }
 
 function showError(error){
- console.error("FRIENDS COURT LOGIN ERROR:",error);
+ console.error("FRIENDS COURT:",error);
 
  const messages={
   "auth/unauthorized-domain":"এই Website Domain Firebase-এ অনুমোদিত নয়।",
-  "auth/operation-not-allowed":"Firebase-এ Google Sign-In চালু নেই।",
-  "auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করো।",
+  "auth/operation-not-allowed":"Firebase-এ Google Login চালু নেই।",
+  "auth/network-request-failed":"Internet Connection পরীক্ষা করো।",
   "permission-denied":"Firestore Rules Profile তৈরি করতে বাধা দিচ্ছে।",
-  "auth/popup-blocked":"Browser Popup বন্ধ করে দিয়েছে। Chrome-এ Popup Allow করো।",
-  "auth/popup-closed-by-user":"Google Login Popup বন্ধ হয়ে গেছে। আবার চেষ্টা করো।",
+  "auth/popup-blocked":"Chrome Popup Block করেছে। Popup Allow করো।",
+  "auth/popup-closed-by-user":"Google Login বন্ধ করা হয়েছে। আবার চেষ্টা করো।",
   "auth/cancelled-popup-request":"আগের Login অনুরোধটি শেষ হতে দাও।"
  };
 
  statusBox.textContent=
  messages[error.code] ||
- ("সমস্যা: "+(error.code || error.message || "Unknown error"));
+ ("সমস্যা: "+(error.code || error.message || "Unknown Error"));
 
  enableButtons();
  processing=false;
@@ -171,77 +169,105 @@ async function createUserProfile(user){
  const userSnap=await getDoc(userRef);
 
  if(!userSnap.exists()){
-
   await setDoc(userRef,{
    uid:user.uid,
    username:user.displayName || "Player",
    publicId:generatePublicId(),
    createdAt:serverTimestamp()
   });
-
  }
-
 }
 
 async function finishLogin(user){
-
- if(!user || processing)return;
-
- processing=true;
- loading("Profile তৈরি হচ্ছে...");
+ loading("তোমার Profile প্রস্তুত হচ্ছে...");
 
  try{
-
   await createUserProfile(user);
 
-  statusBox.textContent="সফল! Home Page-এ নিয়ে যাওয়া হচ্ছে...";
+  statusBox.textContent="সফল! Home Page খুলছে...";
 
   window.location.replace("./index.html");
 
  }catch(error){
-
   showError(error);
-
  }
-
 }
 
-async function startGoogleLogin(){
+
+// নতুন অ্যাকাউন্ট তৈরি
+async function signUp(){
 
  if(processing)return;
 
  processing=true;
- loading("Google Account খোলা হচ্ছে...");
+ loading("নতুন Google Account তৈরি হচ্ছে...");
 
  try{
-
   const result=await signInWithPopup(auth,provider);
+  const user=result.user;
+  const info=getAdditionalUserInfo(result);
 
-  if(!result.user){
-   throw new Error("Google Account পাওয়া যায়নি।");
+  if(!info || !info.isNewUser){
+   await signOut(auth);
+   processing=false;
+   enableButtons();
+   statusBox.textContent=
+    "এই Google Account দিয়ে আগে থেকেই FRIENDS COURT অ্যাকাউন্ট আছে। Log In করো।";
+   return;
   }
 
-  await finishLogin(result.user);
+  await finishLogin(user);
 
  }catch(error){
-
   showError(error);
-
  }
-
 }
 
-signInBtn.addEventListener("click",startGoogleLogin);
-signUpBtn.addEventListener("click",startGoogleLogin);
+
+// পুরোনো অ্যাকাউন্টে প্রবেশ
+async function logIn(){
+
+ if(processing)return;
+
+ processing=true;
+ loading("তোমার Google Account যাচাই হচ্ছে...");
+
+ try{
+  const result=await signInWithPopup(auth,provider);
+  const user=result.user;
+  const info=getAdditionalUserInfo(result);
+
+  if(info && info.isNewUser){
+
+   await deleteUser(user);
+   await signOut(auth);
+
+   processing=false;
+   enableButtons();
+
+   statusBox.textContent=
+    "এই Google Account দিয়ে আগে অ্যাকাউন্ট তৈরি হয়নি। প্রথমে Sign Up করো।";
+
+   return;
+  }
+
+  await finishLogin(user);
+
+ }catch(error){
+  showError(error);
+ }
+}
+
+signUpBtn.addEventListener("click",signUp);
+signInBtn.addEventListener("click",logIn);
 
 
-// আগে থেকেই Login করা থাকলে Home Page-এ পাঠাবে
+// আগে থেকেই Login থাকলে
 onAuthStateChanged(auth,async(user)=>{
-
  if(user && !processing){
+  processing=true;
   await finishLogin(user);
  }
-
 });
 
 </script>
