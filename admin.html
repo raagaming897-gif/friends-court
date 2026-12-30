@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>Judge Control Panel | FRIENDS COURT</title>
+
+<style>
+:root{
+  --bg:#10091f;
+  --panel:#1d1235;
+  --panel2:#291947;
+  --gold:#f5c451;
+  --gold2:#ffe39a;
+  --white:#fff;
+  --muted:#bcb1d2;
+  --red:#ff647c;
+  --green:#55dda0;
+  --blue:#79baff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#302052 0%,#10091f 55%);
+  color:var(--white);
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  min-height:100vh;
+}
+header{
+  background:#1a1030;
+  border-bottom:1px solid #76572b;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  color:var(--gold);
+  font-weight:900;
+  font-size:21px;
+  letter-spacing:1px;
+}
+.brand small{
+  display:block;
+  color:#c9bddc;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+a,button{cursor:pointer}
+.nav-btn,.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:800;
+  text-decoration:none;
+  display:inline-block;
+}
+.nav-btn{background:#34234e;color:white}
+.btn-gold{background:linear-gradient(135deg,#ffe49b,#e8ad36);color:#24152b}
+.btn-red{background:#9d3048;color:white}
+.btn-green{background:#167b55;color:white}
+.btn-blue{background:#245b9b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{width:min(1100px,92%);margin:28px auto 60px}
+.hero{
+  background:linear-gradient(120deg,#30204e,#1b1032);
+  border:1px solid #8c6a35;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 15px 40px #0005;
+  margin-bottom:22px;
+}
+.hero h1{color:var(--gold);margin:0 0 8px;font-size:27px}
+.hero p{color:var(--muted);margin:0;line-height:1.6}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:25px;
+}
+.stat{
+  background:var(--panel);
+  border:1px solid #4b356c;
+  border-radius:13px;
+  padding:17px;
+  text-align:center;
+}
+.stat strong{display:block;color:var(--gold);font-size:26px;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{
+  color:var(--gold);
+  font-size:21px;
+  margin:28px 0 14px;
+}
+.case-card{
+  background:linear-gradient(145deg,#25183e,#1a112e);
+  border:1px solid #594276;
+  border-radius:15px;
+  padding:19px;
+  margin-bottom:15px;
+  box-shadow:0 8px 22px #0003;
+}
+.case-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:12px;
+}
+.case-title{font-size:19px;font-weight:900;color:#fff}
+.case-id{font-size:11px;color:#b6a8ce;word-break:break-all}
+.status{
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:900;
+  background:#51416a;
+  color:white;
+}
+.status.pending{background:#76531b;color:#ffe39a}
+.status.live{background:#176b4b;color:#a9ffcf}
+.status.closed{background:#663047;color:#ffc2d0}
+.status.rejected{background:#792e3d;color:#ffd0d8}
+.parties{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:14px 0;
+}
+.party{
+  background:#ffffff0b;
+  border:1px solid #ffffff12;
+  padding:12px;
+  border-radius:10px;
+}
+.party small{display:block;color:var(--muted);margin-bottom:6px}
+.party strong{display:block;word-break:break-word}
+.description{
+  background:#10091f88;
+  border-radius:10px;
+  padding:13px;
+  line-height:1.7;
+  color:#e9e1f5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:12px 0;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{font-size:12px}
+.schedule-box,.verdict-box{
+  display:none;
+  background:#120c22;
+  border:1px solid #735a37;
+  padding:16px;
+  border-radius:12px;
+  margin-top:14px;
+}
+.schedule-box label,.verdict-box label{
+  display:block;color:var(--gold2);
+  font-size:12px;margin:12px 0 6px;
+}
+input,textarea{
+  width:100%;
+  background:#24183a;
+  border:1px solid #695382;
+  color:white;
+  padding:12px;
+  border-radius:8px;
+  font:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+.empty{
+  background:#211632;
+  padding:25px;
+  border-radius:12px;
+  color:var(--muted);
+  text-align:center;
+  border:1px dashed #6c5786;
+}
+.notice{
+  background:#302343;
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:13px;
+  color:#e8dff5;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+#message{
+  position:sticky;
+  bottom:12px;
+  margin:15px auto;
+  width:fit-content;
+  max-width:90%;
+  background:#ffe39a;
+  color:#24152b;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:800;
+  display:none;
+  z-index:5;
+  box-shadow:0 5px 20px #0006;
+}
+.loading{text-align:center;padding:25px;color:var(--muted)}
+footer{text-align:center;color:#887b9e;font-size:12px;padding:25px}
+@media(max-width:650px){
+  .stats{grid-template-columns:1fr 1fr}
+  .parties{grid-template-columns:1fr}
+  .hero h1{font-size:23px}
+  header{padding:15px 4%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    ⚖ FRIENDS COURT
+    <small>JUDGE CONTROL PANEL</small>
+  </div>
+  <div class="header-actions">
+    <a class="nav-btn" href="index.html">Home</a>
+    <a class="nav-btn" href="courtroom.html">Courtroom</a>
+    <a class="nav-btn" href="verdicts.html">Verdicts</a>
+    <button class="nav-btn" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>👑 Judge's Chamber</h1>
+    <p>স্বাগতম, মাননীয় বিচারক। এখান থেকে FRIENDS COURT-এর মামলাগুলো পরিচালনা করো।</p>
+  </section>
+
+  <div class="notice">
+    🔒 এই প্যানেলটি নির্দিষ্ট Judge UID দিয়ে সুরক্ষিত। শুধু অনুমোদিত Judge মামলার সিদ্ধান্ত ও রায় প্রকাশ করতে পারবে।
+  </div>
+
+  <section class="stats">
+    <div class="stat"><strong id="totalCases">0</strong><span>মোট মামলা</span></div>
+    <div class="stat"><strong id="pendingCases">0</strong><span>অপেক্ষমাণ</span></div>
+    <div class="stat"><strong id="liveCases">0</strong><span>চলমান কোর্টরুম</span></div>
+    <div class="stat"><strong id="closedCases">0</strong><span>বন্ধ মামলা</span></div>
+  </section>
+
+  <h2 class="section-title">📂 Case Management</h2>
+  <div id="caseList" class="loading">মামলার তথ্য লোড হচ্ছে...</div>
+</main>
+
+<div id="message"></div>
+
+<footer>
+  FRIENDS COURT — Judge Control Panel<br>
+  Created by Rakan Ahmed Yazen
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  orderBy,
+  doc,
+  updateDoc,
+  addDoc,
+  serverTimestamp,
+  Timestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
+  authDomain: "friends-court.firebaseapp.com",
+  projectId: "friends-court",
+  storageBucket: "friends-court.firebasestorage.app",
+  messagingSenderId: "895639333622",
+  appId: "1:895639333622:web:f6b6d7cacacd124eb4dad7",
+  measurementId: "G-F1SSNTLWDX"
+};
+
+const ADMIN_UID = "ndotpn7ZfCbUcbeHwXnXh8gQFAH3";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let allCases = [];
+
+const $ = id => document.getElementById(id);
+
+function notify(text){
+  const box = $("message");
+  box.textContent = text;
+  box.style.display = "block";
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(()=>box.style.display="none",3500);
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function dateText(value){
+  if(!value) return "নির্ধারিত নয়";
+  const date = value.toDate ? value.toDate() : new Date(value);
+  if(Number.isNaN(date.getTime())) return "নির্ধারিত নয়";
+  return date.toLocaleString("en-GB",{
+    day:"2-digit",month:"short",year:"numeric",
+    hour:"2-digit",minute:"2-digit"
+  });
+}
+
+function statusName(status){
+  const names = {
+    pending:"অপেক্ষমাণ",
+    approved:"অনুমোদিত",
+    live:"কোর্টরুম নির্ধারিত",
+    upcoming:"আসন্ন",
+    closed:"বন্ধ",
+    rejected:"বাতিল"
+  };
+  return names[status] || status || "অজানা";
+}
+
+function statusClass(status){
+  if(status==="pending") return "pending";
+  if(status==="closed") return "closed";
+  if(status==="rejected") return "rejected";
+  if(status==="live") return "live";
+  return "";
+}
+
+function updateStats(){
+  $("totalCases").textContent = allCases.length;
+  $("pendingCases").textContent = allCases.filter(c=>c.status==="pending").length;
+  $("liveCases").textContent = allCases.filter(c=>
+    c.status==="live" &&
+    c.roomOpenAt &&
+    c.roomCloseAt &&
+    c.roomOpenAt.toDate() <= new Date() &&
+    c.roomCloseAt.toDate() > new Date()
+  ).length;
+  $("closedCases").textContent = allCases.filter(c=>c.status==="closed").length;
+}
+
+async function loadCases(){
+  $("caseList").innerHTML = '<div class="loading">মামলাগুলো লোড হচ্ছে...</div>';
+
+  try{
+    const q = query(collection(db,"cases"),orderBy("createdAt","desc"));
+    const snapshot = await getDocs(q);
+
+    allCases = snapshot.docs.map(item=>({
+      id:item.id,
+      ...item.data()
+    }));
+
+    updateStats();
+    renderCases();
+
+  }catch(error){
+    console.error(error);
+    $("caseList").innerHTML =
+      '<div class="empty">মামলা লোড করা যায়নি। Firestore Rules এবং সংযোগ পরীক্ষা করো।<br><br>'+
+      safe(error.message)+'</div>';
+  }
+}
+
+function renderCases(){
+  if(!allCases.length){
+    $("caseList").innerHTML = '<div class="empty">এখনো কোনো মামলা পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  $("caseList").innerHTML = allCases.map(c=>{
+    const status = c.status || "pending";
+
+    return `
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <div class="case-title">${safe(c.title || "নামহীন মামলা")}</div>
+          <div class="case-id">Case ID: ${safe(c.caseId || c.id)}</div>
+        </div>
+        <span class="status ${statusClass(status)}">${safe(statusName(status))}</span>
+      </div>
+
+      <div class="parties">
+        <div class="party">
+          <small>⚖ মামলাকারী</small>
+          <strong>${safe(c.plaintiff || "Unknown")}</strong>
+          <small>ID: ${safe(c.plaintiffId || c.createdBy || "N/A")}</small>
+        </div>
+        <div class="party">
+          <small>🛡 আসামি</small>
+          <strong>${safe(c.defendant || "Unknown")}</strong>
+          <small>ID: ${safe(c.defendantId || "N/A")}</small>
+        </div>
+      </div>
+
+      <div class="description">${safe(c.description || "কোনো বিবরণ দেওয়া হয়নি।")}</div>
+
+      <div class="case-id">
+        জমা দেওয়ার সময়: ${safe(dateText(c.createdAt))}<br>
+        কোর্টরুম শুরু: ${safe(dateText(c.roomOpenAt))}<br>
+        কোর্টরুম শেষ: ${safe(dateText(c.roomCloseAt))}
+      </div>
+
+      <div class="actions">
+        ${status==="pending" ? `
+          <button class="btn btn-green" data-action="approve" data-id="${safe(c.id)}">✓ Approve</button>
+          <button class="btn btn-red" data-action="reject" data-id="${safe(c.id)}">✕ Reject</button>
+        ` : ""}
+
+        ${status==="approved" || status==="pending" ? `
+          <button class="btn btn-gold" data-action="schedule" data-id="${safe(c.id)}">🕒 Schedule Courtroom</button>
+        ` : ""}
+
+        ${status==="live" ? `
+          <button class="btn btn-red" data-action="close" data-id="${safe(c.id)}">Close Courtroom</button>
+        ` : ""}
+
+        ${status!=="rejected" ? `
+          <button class="btn btn-blue" data-action="verdict" data-id="${safe(c.id)}">⚖ Publish Verdict</button>
+        ` : ""}
+      </div>
+
+      <div class="schedule-box" id="schedule-${safe(c.id)}">
+        <h3 style="color:#f5c451;margin-top:0">🕒 কোর্টরুমের সময় নির্ধারণ</h3>
+        <label>কোর্টরুম শুরু হওয়ার সময়</label>
+        <input type="datetime-local" id="open-${safe(c.id)}">
+        <label>কোর্টরুম বন্ধ হওয়ার সময়</label>
+        <input type="datetime-local" id="close-${safe(c.id)}">
+        <div class="actions">
+          <button class="btn btn-gold" data-action="saveSchedule" data-id="${safe(c.id)}">Save Schedule</button>
+          <button class="nav-btn" data-action="cancelSchedule" data-id="${safe(c.id)}">Cancel</button>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="verdict-${safe(c.id)}">
+        <h3 style="color:#f5c451;margin-top:0">⚖ Final Verdict</h3>
+        <label>বিচারকের রায়</label>
+        <textarea id="verdictText-${safe(c.id)}" placeholder="এখানে বিস্তারিত রায় লিখো..."></textarea>
+        <div class="actions">
+          <button class="btn btn-gold" data-action="publishVerdict" data-id="${safe(c.id)}">Publish Verdict</button>
+          <button class="nav-btn" data-action="cancelVerdict" data-id="${safe(c.id)}">Cancel</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+async function changeStatus(caseId,status){
+  try{
+    await updateDoc(doc(db,"cases",caseId),{
+      status
+    });
+    notify(status==="approved" ? "মামলাটি অনুমোদিত হয়েছে।" :
+           status==="rejected" ? "মামলাটি বাতিল হয়েছে।" :
+           "কোর্টরুম বন্ধ করা হয়েছে।");
+    await loadCases();
+  }catch(error){
+    console.error(error);
+    notify("কাজটি করা যায়নি: "+error.message);
+  }
+}
+
+function toggleBox(type,caseId){
+  const box = $(`${type}-${caseId}`);
+  if(box) box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+async function saveSchedule(caseId){
+  const openValue = $(`open-${caseId}`).value;
+  const closeValue = $(`close-${caseId}`).value;
+
+  if(!openValue || !closeValue){
+    notify("শুরু এবং শেষের সময় দুটোই দিতে হবে।");
+    return;
+  }
+
+  const openDate = new Date(openValue);
+  const closeDate = new Date(closeValue);
+
+  if(Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime())){
+    notify("সঠিক তারিখ ও সময় দাও।");
+    return;
+  }
+
+  if(closeDate <= openDate){
+    notify("শেষের সময় অবশ্যই শুরুর সময়ের পরে হতে হবে।");
+    return;
+  }
+
+  if(openDate <= new Date()){
+    notify("কোর্টরুমের শুরুর সময় ভবিষ্যতের হতে হবে।");
+    return;
+  }
+
+  try{
+    await updateDoc(doc(db,"cases",caseId),{
+      status:"live",
+      roomOpenAt:Timestamp.fromDate(openDate),
+      roomCloseAt:Timestamp.fromDate(closeDate)
+    });
+
+    notify("কোর্টরুমের সময় নির্ধারণ করা হয়েছে।");
+    await loadCases();
+
+  }catch(error){
+    console.error(error);
+    notify("সময় নির্ধারণ করা যায়নি: "+error.message);
+  }
+}
+
+async function publishVerdict(caseId){
+  const c = allCases.find(item=>item.id===caseId);
+  const verdict = $(`verdictText-${caseId}`).value.trim();
+
+  if(!c){
+    notify("মামলাটি পাওয়া যায়নি।");
+    return;
+  }
+
+  if(verdict.length<5){
+    notify("রায়টি একটু বিস্তারিত লিখো।");
+    return;
+  }
+
+  const confirmed = confirm("এই রায়টি প্রকাশ করতে চাও? প্রকাশের পর এটি Verdicts পেজে দেখা যাবে।");
+  if(!confirmed) return;
+
+  try{
+    await addDoc(collection(db,"verdicts"),{
+      caseId:c.caseId || c.id,
+      title:c.title || "FRIENDS COURT Case",
+      plaintiff:c.plaintiff || "Unknown",
+      defendant:c.defendant || "Unknown",
+      plaintiffId:c.plaintiffId || c.createdBy || "",
+      defendantId:c.defendantId || "",
+      verdict,
+      publishedBy:currentUser.uid,
+      publishedByName:"Judge",
+      publishedAt:serverTimestamp()
+    });
+
+    await updateDoc(doc(db,"cases",caseId),{
+      status:"closed"
+    });
+
+    notify("রায় সফলভাবে প্রকাশিত হয়েছে।");
+    await loadCases();
+
+  }catch(error){
+    console.error(error);
+    notify("রায় প্রকাশ করা যায়নি: "+error.message);
+  }
+}
+
+document.addEventListener("click",async event=>{
+  const button = event.target.closest("[data-action]");
+  if(!button) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+
+  if(!id) return;
+
+  if(action==="approve"){
+    if(confirm("এই মামলাটি অনুমোদন করতে চাও?")){
+      await changeStatus(id,"approved");
+    }
+  }
+
+  if(action==="reject"){
+    if(confirm("এই মামলাটি বাতিল করতে চাও?")){
+      await changeStatus(id,"rejected");
+    }
+  }
+
+  if(action==="schedule") toggleBox("schedule",id);
+  if(action==="cancelSchedule") toggleBox("schedule",id);
+  if(action==="saveSchedule") await saveSchedule(id);
+
+  if(action==="close"){
+    if(confirm("এই কোর্টরুম এখনই বন্ধ করতে চাও?")){
+      await changeStatus(id,"closed");
+    }
+  }
+
+  if(action==="verdict") toggleBox("verdict",id);
+  if(action==="cancelVerdict") toggleBox("verdict",id);
+  if(action==="publishVerdict") await publishVerdict(id);
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+    location.replace("login.html");
+  }catch(error){
+    notify("Logout করা যায়নি।");
+  }
+});
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    location.replace("login.html");
+    return;
+  }
+
+  if(user.uid!==ADMIN_UID){
+    alert("Access Denied: এই প্যানেল শুধু Judge-এর জন্য।");
+    location.replace("index.html");
+    return;
+  }
+
+  currentUser = user;
+  await loadCases();
+});
+</script>
+
+</body>
+</html>
