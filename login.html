@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>FRIENDS COURT | Account Access</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:white;
+ background:
+ radial-gradient(circle at 50% 0%,#65439a 0%,transparent 48%),
+ linear-gradient(145deg,#10091e,#25143e,#10091e);
+}
+.card{
+ width:100%;max-width:430px;
+ padding:35px 25px;
+ text-align:center;
+ border:1px solid #c49a52;
+ border-radius:24px;
+ background:rgba(24,15,43,.96);
+ box-shadow:0 20px 65px #0009;
+}
+.logo{font-size:54px;margin-bottom:8px}
+h1{
+ color:#f4cc79;font-size:29px;
+ letter-spacing:2px;margin:10px 0;
+}
+.subtitle{
+ color:#c9bddb;font-size:14px;
+ line-height:1.7;margin-bottom:28px;
+}
+.gold-line{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#d9b66c,transparent);
+ margin:22px 0;
+}
+.action{
+ width:100%;padding:15px 12px;
+ margin:9px 0;border:0;border-radius:12px;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;
+ display:flex;align-items:center;
+ justify-content:center;gap:12px;
+}
+.signin{background:#fff;color:#222}
+.signup{
+ background:linear-gradient(135deg,#e7c16e,#b88936);
+ color:#25152e;
+}
+.action:disabled{opacity:.55;cursor:wait}
+.google-icon{
+ width:22px;height:22px;
+ border-radius:50%;background:white;
+ color:#4285f4;font-size:17px;
+ display:grid;place-items:center;
+ font-weight:bold;
+}
+#status{
+ margin-top:20px;
+ min-height:40px;
+ color:#f4cc79;font-size:13px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+.note{
+ margin-top:18px;
+ color:#a99abf;font-size:12px;line-height:1.6;
+}
+.footer{
+ margin-top:28px;
+ color:#8f81a6;font-size:11px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+ <div class="logo">⚖️</div>
+
+ <h1>FRIENDS COURT</h1>
+
+ <div class="subtitle">
+  THE ROYAL COURT AWAITS YOU<br>
+  তোমার অ্যাকাউন্ট দিয়ে প্রবেশ করো
+ </div>
+
+ <div class="gold-line"></div>
+
+ <button class="action signin" id="signInBtn">
+  <span class="google-icon">G</span>
+  Sign In with Google
+ </button>
+
+ <button class="action signup" id="signUpBtn">
+  <span class="google-icon">G</span>
+  Sign Up with Google
+ </button>
+
+ <div id="status">
+  নতুন হলে Sign Up, আগে অ্যাকাউন্ট থাকলে Sign In নির্বাচন করো।
+ </div>
+
+ <div class="note">
+  Google Account দিয়ে নিরাপদে প্রবেশ করো।<br>
+  FRIENDS COURT-এর আলাদা Password প্রয়োজন নেই।
+ </div>
+
+ <div class="footer">
+  Created by Rakan Ahmed Yazen
+ </div>
+
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+const firebaseConfig={
+ apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
+ authDomain:"friends-court.firebaseapp.com",
+ projectId:"friends-court",
+ storageBucket:"friends-court.firebasestorage.app",
+ messagingSenderId:"895639333622",
+ appId:"1:895639333622:web:f6b6d7cacacd124eb4dad7",
+ measurementId:"G-F1SSNTLWDX"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const provider=new GoogleAuthProvider();
+provider.setCustomParameters({
+ prompt:"select_account"
+});
+
+const signInBtn=document.getElementById("signInBtn");
+const signUpBtn=document.getElementById("signUpBtn");
+const status=document.getElementById("status");
+
+let processing=false;
+
+function setLoading(message){
+ signInBtn.disabled=true;
+ signUpBtn.disabled=true;
+ status.textContent=message;
+}
+
+function showError(error){
+ console.error(error);
+ status.textContent="সমস্যা হয়েছে: "+error.message;
+ signInBtn.disabled=false;
+ signUpBtn.disabled=false;
+}
+
+function makePublicId(){
+ return "FC"+Math.random()
+ .toString(36).substring(2,9).toUpperCase();
+}
+
+async function prepareProfile(user){
+
+ const userRef=doc(db,"users",user.uid);
+ const userSnap=await getDoc(userRef);
+
+ if(!userSnap.exists()){
+
+  await setDoc(userRef,{
+   uid:user.uid,
+   username:user.displayName || "Player",
+   publicId:makePublicId(),
+   createdAt:serverTimestamp()
+  });
+
+ }
+
+}
+
+async function completeLogin(user){
+
+ if(processing)return;
+ processing=true;
+
+ setLoading("তোমার Profile প্রস্তুত হচ্ছে...");
+
+ try{
+
+  await prepareProfile(user);
+
+  status.textContent="সফলভাবে প্রবেশ হয়েছে!";
+
+  window.location.replace("index.html");
+
+ }catch(error){
+
+  processing=false;
+  showError(error);
+
+ }
+
+}
+
+
+// Sign In
+signInBtn.addEventListener("click",async()=>{
+
+ setLoading("Google Sign In চালু হচ্ছে...");
+
+ try{
+  await signInWithRedirect(auth,provider);
+ }catch(error){
+  showError(error);
+ }
+
+});
+
+
+// Sign Up
+signUpBtn.addEventListener("click",async()=>{
+
+ setLoading("Google Sign Up চালু হচ্ছে...");
+
+ try{
+  await signInWithRedirect(auth,provider);
+ }catch(error){
+  showError(error);
+ }
+
+});
+
+
+// Google redirect result
+try{
+
+ const result=await getRedirectResult(auth);
+
+ if(result && result.user){
+
+  await completeLogin(result.user);
+
+ }
+
+}catch(error){
+
+ showError(error);
+
+}
+
+</script>
+
+</body>
+</html>
