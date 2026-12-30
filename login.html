@@ -88,8 +88,7 @@ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
  getAuth,
  GoogleAuthProvider,
- signInWithRedirect,
- getRedirectResult,
+ signInWithPopup,
  onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -128,7 +127,6 @@ const signUpBtn=document.getElementById("signUpBtn");
 const statusBox=document.getElementById("status");
 
 let processing=false;
-let redirectStarted=false;
 
 function loading(message){
  signInBtn.disabled=true;
@@ -142,19 +140,21 @@ function enableButtons(){
 }
 
 function showError(error){
- console.error("FRIENDS COURT LOGIN:",error);
+ console.error("FRIENDS COURT LOGIN ERROR:",error);
 
  const messages={
-  "auth/unauthorized-domain":"এই Domain Firebase-এ অনুমোদিত নয়।",
-  "auth/operation-not-allowed":"Firebase-এ Google Provider চালু নেই।",
+  "auth/unauthorized-domain":"এই Website Domain Firebase-এ অনুমোদিত নয়।",
+  "auth/operation-not-allowed":"Firebase-এ Google Sign-In চালু নেই।",
   "auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করো।",
-  "permission-denied":"Firestore Rules Profile তৈরি করতে দিচ্ছে না।",
-  "auth/popup-blocked":"Google Login চালু হয়নি। আবার চেষ্টা করো।"
+  "permission-denied":"Firestore Rules Profile তৈরি করতে বাধা দিচ্ছে।",
+  "auth/popup-blocked":"Browser Popup বন্ধ করে দিয়েছে। Chrome-এ Popup Allow করো।",
+  "auth/popup-closed-by-user":"Google Login Popup বন্ধ হয়ে গেছে। আবার চেষ্টা করো।",
+  "auth/cancelled-popup-request":"আগের Login অনুরোধটি শেষ হতে দাও।"
  };
 
  statusBox.textContent=
  messages[error.code] ||
- ("Login সমস্যা: "+(error.message || error.code || "Unknown error"));
+ ("সমস্যা: "+(error.code || error.message || "Unknown error"));
 
  enableButtons();
  processing=false;
@@ -188,13 +188,13 @@ async function finishLogin(user){
  if(!user || processing)return;
 
  processing=true;
- loading("Google Login সফল! Profile প্রস্তুত হচ্ছে...");
+ loading("Profile তৈরি হচ্ছে...");
 
  try{
 
   await createUserProfile(user);
 
-  statusBox.textContent="সফল! Home পেজে নিয়ে যাওয়া হচ্ছে...";
+  statusBox.textContent="সফল! Home Page-এ নিয়ে যাওয়া হচ্ছে...";
 
   window.location.replace("./index.html");
 
@@ -206,22 +206,25 @@ async function finishLogin(user){
 
 }
 
-
-// Google Sign In এবং Sign Up
 async function startGoogleLogin(){
 
- if(redirectStarted)return;
+ if(processing)return;
 
- redirectStarted=true;
+ processing=true;
  loading("Google Account খোলা হচ্ছে...");
 
  try{
 
-  await signInWithRedirect(auth,provider);
+  const result=await signInWithPopup(auth,provider);
+
+  if(!result.user){
+   throw new Error("Google Account পাওয়া যায়নি।");
+  }
+
+  await finishLogin(result.user);
 
  }catch(error){
 
-  redirectStarted=false;
   showError(error);
 
  }
@@ -232,44 +235,14 @@ signInBtn.addEventListener("click",startGoogleLogin);
 signUpBtn.addEventListener("click",startGoogleLogin);
 
 
-// Redirect থেকে ফিরে আসার পর Firebase Result পরীক্ষা
-try{
+// আগে থেকেই Login করা থাকলে Home Page-এ পাঠাবে
+onAuthStateChanged(auth,async(user)=>{
 
- statusBox.textContent="Login অবস্থা পরীক্ষা করা হচ্ছে...";
-
- const result=await getRedirectResult(auth);
-
- if(result && result.user){
-
-  await finishLogin(result.user);
-
- }else{
-
-  // আগে থেকেই Login থাকলে সেটিও শনাক্ত করবে
-  onAuthStateChanged(auth,async(user)=>{
-
-   if(user){
-
-    await finishLogin(user);
-
-   }else if(!processing){
-
-    statusBox.textContent=
-     "তোমার Google Account দিয়ে প্রবেশ করো।";
-
-    enableButtons();
-
-   }
-
-  });
-
+ if(user && !processing){
+  await finishLogin(user);
  }
 
-}catch(error){
-
- showError(error);
-
-}
+});
 
 </script>
 </body>
