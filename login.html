@@ -2,120 +2,82 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#160d2b">
-<title>FRIENDS COURT | Account Access</title>
+<title>FRIENDS COURT | Login</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;padding:20px;
  display:flex;align-items:center;justify-content:center;
- font-family:Arial,sans-serif;color:white;
- background:
- radial-gradient(circle at 50% 0%,#65439a 0%,transparent 48%),
- linear-gradient(145deg,#10091e,#25143e,#10091e);
+ font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at top,#56347e,#160d2b 65%);
 }
 .card{
- width:100%;max-width:430px;
- padding:35px 25px;
- text-align:center;
- border:1px solid #c49a52;
- border-radius:24px;
- background:rgba(24,15,43,.96);
- box-shadow:0 20px 65px #0009;
+ width:100%;max-width:430px;padding:35px 25px;
+ text-align:center;border:1px solid #c9a45e;
+ border-radius:24px;background:#211535;
+ box-shadow:0 20px 60px #0008;
 }
-.logo{font-size:54px;margin-bottom:8px}
-h1{
- color:#f4cc79;font-size:29px;
- letter-spacing:2px;margin:10px 0;
-}
-.subtitle{
- color:#c9bddb;font-size:14px;
- line-height:1.7;margin-bottom:28px;
-}
-.gold-line{
- height:1px;
+.logo{font-size:55px}
+h1{color:#f4cc79;font-size:27px;letter-spacing:2px}
+.subtitle{color:#c9bddb;font-size:14px;line-height:1.7}
+.line{
+ height:1px;margin:25px 0;
  background:linear-gradient(90deg,transparent,#d9b66c,transparent);
- margin:22px 0;
 }
-.action{
- width:100%;padding:15px 12px;
- margin:9px 0;border:0;border-radius:12px;
- font-size:15px;font-weight:bold;
- cursor:pointer;
- display:flex;align-items:center;
- justify-content:center;gap:12px;
+button{
+ width:100%;padding:15px;margin:9px 0;
+ border:0;border-radius:12px;font-size:15px;
+ font-weight:bold;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;gap:12px;
 }
+button:disabled{opacity:.55;cursor:wait}
 .signin{background:#fff;color:#222}
-.signup{
- background:linear-gradient(135deg,#e7c16e,#b88936);
- color:#25152e;
-}
-.action:disabled{opacity:.55;cursor:wait}
-.google-icon{
- width:22px;height:22px;
- border-radius:50%;background:white;
- color:#4285f4;font-size:17px;
- display:grid;place-items:center;
- font-weight:bold;
+.signup{background:linear-gradient(135deg,#f4d58b,#bd903e);color:#24152e}
+.g{
+ width:23px;height:23px;border-radius:50%;
+ background:white;color:#4285f4;
+ display:grid;place-items:center;font-weight:bold;
 }
 #status{
- margin-top:20px;
- min-height:40px;
- color:#f4cc79;font-size:13px;
- line-height:1.6;
+ min-height:42px;margin-top:18px;
+ font-size:13px;line-height:1.6;color:#f4cc79;
  overflow-wrap:anywhere;
 }
-.note{
- margin-top:18px;
- color:#a99abf;font-size:12px;line-height:1.6;
-}
-.footer{
- margin-top:28px;
- color:#8f81a6;font-size:11px;
-}
+.footer{margin-top:25px;color:#9e91b1;font-size:11px}
 </style>
 </head>
 
 <body>
 
 <div class="card">
-
  <div class="logo">⚖️</div>
-
  <h1>FRIENDS COURT</h1>
 
- <div class="subtitle">
+ <p class="subtitle">
   THE ROYAL COURT AWAITS YOU<br>
-  তোমার অ্যাকাউন্ট দিয়ে প্রবেশ করো
- </div>
+  তোমার Google Account দিয়ে প্রবেশ করো
+ </p>
 
- <div class="gold-line"></div>
+ <div class="line"></div>
 
- <button class="action signin" id="signInBtn">
-  <span class="google-icon">G</span>
+ <button class="signin" id="signInBtn">
+  <span class="g">G</span>
   Sign In with Google
  </button>
 
- <button class="action signup" id="signUpBtn">
-  <span class="google-icon">G</span>
+ <button class="signup" id="signUpBtn">
+  <span class="g">G</span>
   Sign Up with Google
  </button>
 
- <div id="status">
-  নতুন হলে Sign Up, আগে অ্যাকাউন্ট থাকলে Sign In নির্বাচন করো।
- </div>
-
- <div class="note">
-  Google Account দিয়ে নিরাপদে প্রবেশ করো।<br>
-  FRIENDS COURT-এর আলাদা Password প্রয়োজন নেই।
- </div>
+ <div id="status">তোমার পছন্দের অপশন নির্বাচন করো।</div>
 
  <div class="footer">
   Created by Rakan Ahmed Yazen
  </div>
-
 </div>
 
 <script type="module">
@@ -127,7 +89,8 @@ import {
  getAuth,
  GoogleAuthProvider,
  signInWithRedirect,
- getRedirectResult
+ getRedirectResult,
+ onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -162,29 +125,47 @@ provider.setCustomParameters({
 
 const signInBtn=document.getElementById("signInBtn");
 const signUpBtn=document.getElementById("signUpBtn");
-const status=document.getElementById("status");
+const statusBox=document.getElementById("status");
 
 let processing=false;
+let redirectStarted=false;
 
-function setLoading(message){
+function loading(message){
  signInBtn.disabled=true;
  signUpBtn.disabled=true;
- status.textContent=message;
+ statusBox.textContent=message;
 }
 
-function showError(error){
- console.error(error);
- status.textContent="সমস্যা হয়েছে: "+error.message;
+function enableButtons(){
  signInBtn.disabled=false;
  signUpBtn.disabled=false;
 }
 
-function makePublicId(){
- return "FC"+Math.random()
- .toString(36).substring(2,9).toUpperCase();
+function showError(error){
+ console.error("FRIENDS COURT LOGIN:",error);
+
+ const messages={
+  "auth/unauthorized-domain":"এই Domain Firebase-এ অনুমোদিত নয়।",
+  "auth/operation-not-allowed":"Firebase-এ Google Provider চালু নেই।",
+  "auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করো।",
+  "permission-denied":"Firestore Rules Profile তৈরি করতে দিচ্ছে না।",
+  "auth/popup-blocked":"Google Login চালু হয়নি। আবার চেষ্টা করো।"
+ };
+
+ statusBox.textContent=
+ messages[error.code] ||
+ ("Login সমস্যা: "+(error.message || error.code || "Unknown error"));
+
+ enableButtons();
+ processing=false;
 }
 
-async function prepareProfile(user){
+function generatePublicId(){
+ return "FC"+Math.random().toString(36)
+ .substring(2,9).toUpperCase();
+}
+
+async function createUserProfile(user){
 
  const userRef=doc(db,"users",user.uid);
  const userSnap=await getDoc(userRef);
@@ -194,7 +175,7 @@ async function prepareProfile(user){
   await setDoc(userRef,{
    uid:user.uid,
    username:user.displayName || "Player",
-   publicId:makePublicId(),
+   publicId:generatePublicId(),
    createdAt:serverTimestamp()
   });
 
@@ -202,24 +183,23 @@ async function prepareProfile(user){
 
 }
 
-async function completeLogin(user){
+async function finishLogin(user){
 
- if(processing)return;
+ if(!user || processing)return;
+
  processing=true;
-
- setLoading("তোমার Profile প্রস্তুত হচ্ছে...");
+ loading("Google Login সফল! Profile প্রস্তুত হচ্ছে...");
 
  try{
 
-  await prepareProfile(user);
+  await createUserProfile(user);
 
-  status.textContent="সফলভাবে প্রবেশ হয়েছে!";
+  statusBox.textContent="সফল! Home পেজে নিয়ে যাওয়া হচ্ছে...";
 
-  window.location.replace("index.html");
+  window.location.replace("./index.html");
 
  }catch(error){
 
-  processing=false;
   showError(error);
 
  }
@@ -227,42 +207,61 @@ async function completeLogin(user){
 }
 
 
-// Sign In
-signInBtn.addEventListener("click",async()=>{
+// Google Sign In এবং Sign Up
+async function startGoogleLogin(){
 
- setLoading("Google Sign In চালু হচ্ছে...");
+ if(redirectStarted)return;
 
- try{
-  await signInWithRedirect(auth,provider);
- }catch(error){
-  showError(error);
- }
-
-});
-
-
-// Sign Up
-signUpBtn.addEventListener("click",async()=>{
-
- setLoading("Google Sign Up চালু হচ্ছে...");
+ redirectStarted=true;
+ loading("Google Account খোলা হচ্ছে...");
 
  try{
+
   await signInWithRedirect(auth,provider);
+
  }catch(error){
+
+  redirectStarted=false;
   showError(error);
+
  }
 
-});
+}
+
+signInBtn.addEventListener("click",startGoogleLogin);
+signUpBtn.addEventListener("click",startGoogleLogin);
 
 
-// Google redirect result
+// Redirect থেকে ফিরে আসার পর Firebase Result পরীক্ষা
 try{
+
+ statusBox.textContent="Login অবস্থা পরীক্ষা করা হচ্ছে...";
 
  const result=await getRedirectResult(auth);
 
  if(result && result.user){
 
-  await completeLogin(result.user);
+  await finishLogin(result.user);
+
+ }else{
+
+  // আগে থেকেই Login থাকলে সেটিও শনাক্ত করবে
+  onAuthStateChanged(auth,async(user)=>{
+
+   if(user){
+
+    await finishLogin(user);
+
+   }else if(!processing){
+
+    statusBox.textContent=
+     "তোমার Google Account দিয়ে প্রবেশ করো।";
+
+    enableButtons();
+
+   }
+
+  });
 
  }
 
@@ -273,6 +272,5 @@ try{
 }
 
 </script>
-
 </body>
 </html>
