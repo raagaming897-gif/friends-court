@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130b25">
+<title>FRIENDS COURT | Where Friendship Meets Justice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#10091e;--card:#211533;--card2:#2b1b40;
+ --gold:#ffd36b;--orange:#ff995e;--purple:#9864ff;
+ --white:#fff9ef;--muted:#bcaecb;--border:#4b3564;
+ --green:#65dfac;--red:#ff7187;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--white);
+ background:radial-gradient(ellipse at 50% -15%,#593176,transparent 48%),var(--bg);
+ font-family:'Hind Siliguri',sans-serif;font-size:16px;line-height:1.8;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:12px 5%;background:#10091eee;
+ border-bottom:1px solid #ffffff17;backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:43px;height:43px;display:grid;place-items:center;
+ color:#26162c;background:linear-gradient(140deg,#ffe69b,#eaa83f);
+ border-radius:13px;font:800 18px 'Anek Bangla',sans-serif;
+ border:1px solid #ffe8ae;
+}
+.brand-name{font:800 22px 'Anek Bangla',sans-serif;color:var(--gold)}
+.brand-name span{color:white}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.account-button,.nav-button,.secondary{
+ background:var(--card2);color:white;border:1px solid var(--border);
+ border-radius:12px;padding:9px 15px;font-weight:700;transition:.2s;
+}
+.account-button:hover,.secondary:hover,.nav-button:hover{
+ border-color:var(--gold);transform:translateY(-2px);
+}
+
+/* HERO BANNER */
+.hero{
+ position:relative;overflow:hidden;
+ width:90%;max-width:1150px;margin:30px auto 22px;
+ padding:40px 20px 35px;text-align:center;
+ border:1px solid #d4a34f77;border-radius:28px;
+ background:
+ radial-gradient(circle at 50% 0,#a66cff33,transparent 60%),
+ linear-gradient(140deg,#37204e,#1b1030 60%,#45213c);
+ box-shadow:0 20px 70px #0006,inset 0 1px #ffffff20;
+}
+.hero-content{position:relative;z-index:2}
+.hero-logo{
+ display:grid;place-items:center;width:65px;height:65px;
+ margin:0 auto 8px;border-radius:19px;
+ background:linear-gradient(140deg,#ffe69b,#eaa83f);
+ color:#25152d;border:2px solid #fff0bf;
+ font:800 27px 'Anek Bangla',sans-serif;
+}
+.hero h1{
+ font:800 clamp(36px,7vw,65px)/1.3 'Anek Bangla',sans-serif;
+ color:var(--gold);margin:5px 0;
+}
+.hero-sub{font-size:17px;color:#e6d6ef;margin:3px}
+.hero-tag{
+ display:inline-block;margin-top:8px;
+ border:1px solid #f7c75e88;background:#f7c75e14;
+ color:var(--gold);padding:5px 18px;border-radius:30px;font-weight:700;
+}
+
+/* COURTROOM SCENE */
+.court-scene{
+ max-width:570px;margin:25px auto 5px;
+ display:flex;justify-content:center;align-items:end;gap:16px;
+ min-height:135px;
+}
+.judge-desk{
+ position:relative;width:210px;height:100px;
+ background:linear-gradient(160deg,#8b552e,#4a281e);
+ border:2px solid #d7a24f;border-radius:10px 10px 5px 5px;
+ box-shadow:inset 0 8px 12px #ffffff15,0 12px 20px #0004;
+}
+.desk-top{
+ position:absolute;top:-12px;left:-9px;right:-9px;height:17px;
+ border-radius:6px;background:linear-gradient(90deg,#b87a3c,#f0c16c,#8e542e);
+ border:1px solid #f5d18a;
+}
+.desk-front{
+ position:absolute;top:23px;left:0;right:0;text-align:center;
+ color:#ffe1a0;font:700 13px 'Anek Bangla',sans-serif;letter-spacing:2px;
+}
+.desk-leg{position:absolute;bottom:-14px;width:13px;height:14px;background:#59301e}
+.desk-leg.left{left:13px}.desk-leg.right{right:13px}
+.gavel{position:absolute;top:-39px;left:85px;width:58px;height:40px;transform:rotate(-32deg)}
+.gavel-head{
+ position:absolute;left:7px;top:2px;width:44px;height:15px;
+ border-radius:5px;background:linear-gradient(#e5b76d,#86502b);
+ border:1px solid #f8d28a;
+}
+.gavel-handle{
+ position:absolute;left:24px;top:13px;width:10px;height:37px;
+ border-radius:5px;background:linear-gradient(90deg,#764224,#d19a50,#704024);
+}
+.gavel-base{
+ position:absolute;left:66px;top:12px;width:62px;height:8px;
+ border-radius:8px;background:linear-gradient(#f1ca7e,#98602f);
+ border:1px solid #f5d18a;
+}
+.defendant-stand{
+ position:relative;width:105px;height:83px;
+ background:linear-gradient(145deg,#84512e,#47271e);
+ border:2px solid #c28c49;border-radius:8px 8px 3px 3px;
+}
+.stand-top{
+ position:absolute;top:-10px;left:-6px;right:-6px;height:14px;
+ border-radius:5px;background:linear-gradient(90deg,#c38b4b,#f1c574,#89522f);
+ border:1px solid #f5d18a;
+}
+.stand-label{
+ position:absolute;top:25px;left:0;right:0;text-align:center;
+ color:#ffe2a6;font:700 12px 'Anek Bangla',sans-serif;
+}
+.stand-foot{position:absolute;bottom:-13px;left:9px;right:9px;height:13px;background:#512b1d}
+.scene-caption{color:#bfaacb;font-size:11px;margin-top:7px}
+
+/* LOGIN INSIDE HERO - CENTER */
+.auth-box{
+ width:min(420px,100%);margin:27px auto 0;
+ padding:20px;border-radius:19px;text-align:left;
+ background:linear-gradient(145deg,#241735,#170f26);
+ border:1px solid #d2a04c99;box-shadow:0 13px 35px #0005;
+}
+.auth-heading{text-align:center;color:var(--gold);font:800 23px 'Anek Bangla',sans-serif;margin:0}
+.auth-sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 12px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:13px}
+.auth-tab{
+ flex:1;border:1px solid var(--border);background:#21152f;
+ color:#d8c8e3;border-radius:10px;padding:8px;font-weight:700;
+}
+.auth-tab.active{
+ background:linear-gradient(135deg,var(--gold),var(--orange));
+ color:#28172a;border-color:var(--gold);
+}
+.auth-box label{display:block;text-align:left;margin:9px 0 5px;font-weight:600;color:#e5d7ef}
+.auth-box input{
+ width:100%;padding:10px 12px;color:white;background:#110b1c;
+ border:1px solid #57406d;border-radius:10px;outline:none;
+}
+.auth-box input:focus{border-color:var(--gold)}
+.auth-submit{
+ width:100%;margin-top:14px;padding:11px;
+ border:0;border-radius:11px;font-weight:800;
+ color:#27162a;background:linear-gradient(135deg,var(--gold),var(--orange));
+}
+.auth-note{text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0}
+
+/* CONTENT */
+.container{width:90%;max-width:1150px;margin:auto}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0 30px}
+.quote{
+ border:1px solid var(--border);background:linear-gradient(145deg,#291a3c,#1a1129);
+ border-radius:16px;padding:15px;text-align:center;
+ font-family:'Anek Bangla',sans-serif;font-weight:600;color:#f8dfae;
+}
+.navigation{display:flex;gap:10px;overflow-x:auto;padding:7px 0 17px}
+.nav-button{white-space:nowrap}
+.nav-button.active{
+ color:#26172b;background:linear-gradient(135deg,var(--gold),var(--orange));
+ border-color:var(--gold);
+}
+.page{display:none}
+.page.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel{
+ background:linear-gradient(145deg,#26183a,#191027);
+ border:1px solid var(--border);border-radius:21px;
+ padding:25px;margin-bottom:20px;box-shadow:0 15px 40px #0003;
+}
+.section-title{color:var(--gold);font:800 25px 'Anek Bangla',sans-serif;margin:0 0 8px}
+.section-subtitle{color:var(--muted);margin:0 0 20px}
+.gold-line{height:2px;width:65px;background:linear-gradient(90deg,var(--gold),transparent);margin:10px 0 20px}
+label{display:block;margin:13px 0 6px;font-weight:600;color:#e5d7ef}
+.panel input,.panel textarea{
+ width:100%;padding:13px 14px;color:white;background:#110b1c;
+ border:1px solid #57406d;border-radius:12px;outline:none;
+}
+.panel input:focus,.panel textarea:focus{border-color:var(--gold)}
+textarea{min-height:125px;resize:vertical}
+.primary{
+ color:#27162a;background:linear-gradient(135deg,var(--gold),var(--orange));
+ border:0;border-radius:12px;padding:12px 21px;margin-top:17px;font-weight:800;
+}
+.secondary{margin:5px 5px 0 0}
+.danger{background:#54243c;border-color:#93415c}
+.case-card{
+ padding:18px;margin:13px 0;background:linear-gradient(135deg,#2b1b40,#1b122b);
+ border:1px solid #49345e;border-radius:16px;
+}
+.case-card h3{font:700 20px 'Anek Bangla',sans-serif;color:#fff1d1;margin:0}
+.case-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.case-card p{line-height:1.9;overflow-wrap:anywhere}
+.status{padding:3px 12px;border-radius:30px;background:#6b5020;color:#ffe7a3;font-size:12px;font-weight:700}
+.status.approved,.status.live,.status.closed{background:#174d3b;color:#a3ffce}
+.status.rejected{background:#612c3c;color:#ffc0cb}
+.muted{font-size:14px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;border:1px dashed #514064;border-radius:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{background:#2a1a3d;border:1px solid var(--border);border-radius:15px;text-align:center;padding:15px}
+.stat strong{display:block;font:800 30px 'Anek Bangla',sans-serif;color:var(--gold)}
+.stat span{color:var(--muted);font-size:13px}
+.info-strip{padding:14px 17px;border-radius:13px;background:#8d5cff12;border:1px solid #9864ff55;color:#e4d3ff;margin:14px 0}
+footer{text-align:center;padding:40px 15px 25px;color:var(--muted)}
+footer .brand{justify-content:center}
+#toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ display:none;z-index:99;max-width:90%;width:max-content;
+ background:var(--gold);color:#25162b;padding:11px 20px;
+ border-radius:12px;font-weight:700;box-shadow:0 8px 25px #0006;
+}
+@media(max-width:700px){
+ .quotes{grid-template-columns:1fr}
+ .hero{padding:30px 14px 25px}
+ .panel{padding:18px}
+ .stats{grid-template-columns:1fr 1fr}
+ .section-title{font-size:23px}
+ .topbar{padding:12px 4%}
+ .brand-name{font-size:19px}
+ .court-scene{transform:scale(.88);margin:18px auto 2px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">FC</div>
+  <div>
+   <div class="brand-name">FRIENDS <span>COURT</span></div>
+   <small>WHERE FRIENDSHIP MEETS JUSTICE</small>
+  </div>
+ </div>
+ <button class="account-button" id="accountBtn" onclick="showPage('home')">COURT ↗</button>
+</header>
+
+<!-- LOGIN IS IN THE MIDDLE OF HERO BANNER -->
+<section class="hero">
+ <div class="hero-content">
+  <div class="hero-logo">FC</div>
+  <h1>FRIENDS COURT</h1>
+  <p class="hero-sub">Where Friendship Meets Justice!</p>
+  <div class="hero-tag">বন্ধুত্বের আদালতে স্বাগতম</div>
+
+  <div class="court-scene">
+   <div class="defendant-stand">
+    <div class="stand-top"></div>
+    <div class="stand-label">অভিযুক্ত</div>
+    <div class="stand-foot"></div>
+   </div>
+   <div class="judge-desk">
+    <div class="desk-top"></div>
+    <div class="gavel">
+     <div class="gavel-head"></div>
+     <div class="gavel-handle"></div>
+    </div>
+    <div class="gavel-base"></div>
+    <div class="desk-front">THE JUDGE</div>
+    <div class="desk-leg left"></div>
+    <div class="desk-leg right"></div>
+   </div>
+  </div>
+  <div class="scene-caption">THE JUDGE'S BENCH • DEFENDANT STAND</div>
+
+  <!-- CENTRAL AUTH CARD -->
+  <div class="auth-box" id="authBox">
+   <h2 class="auth-heading">আদালতে প্রবেশ করো</h2>
+   <p class="auth-sub">Login করো অথবা নতুন Account তৈরি করো</p>
+   <div class="auth-tabs">
+    <button class="auth-tab active" id="loginTab" onclick="setAuthMode('login')">LOGIN</button>
+    <button class="auth-tab" id="registerTab" onclick="setAuthMode('register')">REGISTER</button>
+   </div>
+   <div id="registerFields" class="hidden">
+    <label>Username</label>
+    <input id="username" maxlength="24" placeholder="তোমার Username">
+   </div>
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="Enter your email">
+   <label>Password</label>
+   <input id="password" type="password" placeholder="Enter your password">
+   <button class="auth-submit" id="authSubmit" onclick="login()">LOGIN TO COURT</button>
+   <p class="auth-note" id="authMessage">প্রবেশ করো, আদালত অপেক্ষায় আছে!</p>
+  </div>
+
+  <div class="auth-box hidden" id="loggedWelcome">
+   <h2 class="auth-heading">আবার স্বাগতম!</h2>
+   <p class="auth-sub" id="welcomeName"></p>
+   <button class="auth-submit" onclick="showPage('home')">ENTER COURTROOM</button>
+   <button class="secondary" onclick="logout()">LOGOUT</button>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+ <div class="quotes">
+  <div class="quote">বন্ধুত্বে বেইমানি? সোজা আদালতে হাজির! 😎</div>
+  <div class="quote">প্রমাণ কই? খালি মুখের কথায় বিচার হয় নাকি! 😂</div>
+  <div class="quote">Judge-এর সামনে কোনো মামা-খালু চলবে না! 🔨</div>
+ </div>
+
+ <nav class="navigation">
+  <button class="nav-button active" onclick="showPage('home',this)">🏠 হোম</button>
+  <button class="nav-button" onclick="showPage('rooms',this)">🔎 রুম খুঁজুন</button>
+  <button class="nav-button" onclick="showPage('verdicts',this)">⚖ রায়সমূহ</button>
+  <button class="nav-button" onclick="showPage('judge',this)">👑 Judge Chamber</button>
+ </nav>
+
+ <section id="home" class="page active">
+  <div class="panel">
+   <h2 class="section-title">📜 মামলা দাখিল করো</h2>
+   <p class="section-subtitle">অভিযোগ আছে? বিচার চাই? তাইলে কাগজ জমা দাও!</p>
+   <div class="gold-line"></div>
+   <label>মামলার শিরোনাম</label>
+   <input id="caseTitle" maxlength="80" placeholder="যেমন: আমার বিরিয়ানি কে খাইলো?">
+   <label>অভিযুক্তের Username অথবা User ID</label>
+   <input id="defendant" maxlength="60" placeholder="Username / FC-XXXXXX">
+   <label>ঘটনার বিবরণ</label>
+   <textarea id="description" maxlength="1500" placeholder="পুরা ঘটনা খুলে বলো... Judge শুনতেছেন!"></textarea>
+   <button class="primary" onclick="fileCase()">📩 মামলা জমা দাও</button>
+  </div>
+  <div class="panel">
+   <h2 class="section-title">📂 আমার মামলাগুলো</h2>
+   <div class="gold-line"></div>
+   <div id="myCases"><div class="empty">Login করলে নিজের মামলাগুলো দেখতে পারবে।</div></div>
+  </div>
+ </section>
+
+ <section id="rooms" class="page">
+  <div class="panel">
+   <h2 class="section-title">🔎 Find Cases</h2>
+   <p class="section-subtitle">মামলার নাম, Case ID অথবা Username দিয়ে খুঁজে দেখো।</p>
+   <input id="searchBox" placeholder="Search courtroom..." oninput="renderCases()">
+   <div id="publicCases"><div class="empty">মামলাগুলো লোড হচ্ছে...</div></div>
+  </div>
+ </section>
+
+ <section id="verdicts" class="page">
+  <div class="panel">
+   <h2 class="section-title">⚖ The Verdict Hall</h2>
+   <p class="section-subtitle">এখানে প্রকাশিত হবে আদালতের চূড়ান্ত সিদ্ধান্ত।</p>
+   <div class="gold-line"></div>
+   <div id="verdictList"><div class="empty">এখনো কোনো রায় প্রকাশিত হয়নি।</div></div>
+  </div>
+ </section>
+
+ <section id="judge" class="page">
+  <div class="panel">
+   <h2 class="section-title">Chief Judge Chamber</h2>
+   <p class="section-subtitle">The authority of the courtroom.</p>
+   <div class="gold-line"></div>
+   <div id="judgeContent"><div class="empty">Judge Account দিয়ে Login করো।</div></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="brand">
+  <div class="logo">FC</div>
+  <div class="brand-name">FRIENDS <span>COURT</span></div>
+ </div>
+ <p>বন্ধুত্ব থাকুক অটুট, বিচার হোক ফাটাফাটি! 😎</p>
+ <p>© 2026 FRIENDS COURT • THE COURTROOM</p>
+</footer>
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,getDocs,getDoc,doc,setDoc,
+ updateDoc,query,where,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
+ authDomain:"friends-court.firebaseapp.com",
+ projectId:"friends-court",
+ storageBucket:"friends-court.firebasestorage.app",
+ messagingSenderId:"895639333622",
+ appId:"1:895639333622:web:f6b6d7cacacd124eb4dad7",
+ measurementId:"G-F1SSNTLWDX"
+};
+const JUDGE_UID="ndotpn7ZfCbUcbeHwXnXh8gQFAH3";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null,currentProfile=null,allCases=[],authMode='login';
+const $=id=>document.getElementById(id);
+
+function toast(message){
+ const el=$('toast');el.textContent=message;el.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display='none',3200);
+}
+function safe(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+window.showPage=(id,btn)=>{
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav-button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='judge')renderJudge();
+ if(id==='rooms')loadPublicCases();
+ if(id==='verdicts')loadVerdicts();
+ if(id==='home')loadMyCases();
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+window.setAuthMode=mode=>{
+ authMode=mode;
+ $('loginTab').classList.toggle('active',mode==='login');
+ $('registerTab').classList.toggle('active',mode==='register');
+ $('registerFields').classList.toggle('hidden',mode!=='register');
+ $('authSubmit').textContent=mode==='login'?'LOGIN TO COURT':'CREATE ACCOUNT';
+ $('authSubmit').onclick=mode==='login'?login:register;
+ $('authMessage').textContent=mode==='login'?'প্রবেশ করো, আদালত অপেক্ষায় আছে!':'নতুন সদস্য হিসেবে যোগ দাও!';
+};
+async function loadProfile(user){
+ const snap=await getDoc(doc(db,'users',user.uid));
+ currentProfile=snap.exists()?snap.data():null;
+}
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){
+  try{
+   await loadProfile(user);
+   $('accountBtn').textContent='MY ACCOUNT';
+   $('authBox').classList.add('hidden');
+   $('loggedWelcome').classList.remove('hidden');
+   $('welcomeName').textContent='স্বাগতম, '+(currentProfile?.username||user.email||'Member');
+   await loadMyCases();
+   if(user.uid===JUDGE_UID)renderJudge();
+  }catch(e){toast('Profile load হয়নি: '+e.message);}
+ }else{
+  currentProfile=null;
+  $('accountBtn').textContent='LOGIN ↗';
+  $('authBox').classList.remove('hidden');
+  $('loggedWelcome').classList.add('hidden');
+  $('myCases').innerHTML='<div class="empty">Login করলে নিজের মামলাগুলো দেখতে পারবে।</div>';
+  $('judgeContent').innerHTML='<div class="empty">Judge Account দিয়ে Login করো।</div>';
+ }
+});
+window.register=async()=>{
+ const username=$('username').value.trim();
+ const email=$('email').value.trim();
+ const password=$('password').value;
+ if(!username||!email||password.length<6){
+  toast('Username, Email ও কমপক্ষে ৬ অক্ষরের Password দাও।');return;
+ }
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  const publicId='FC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  await setDoc(doc(db,'users',result.user.uid),{
+   uid:result.user.uid,username,publicId,createdAt:serverTimestamp()
+  });
+  toast('Account তৈরি হয়েছে!');
+ }catch(e){toast('Registration হয়নি: '+e.message);}
+};
+window.login=async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){toast('Email ও Password দাও।');return;}
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  toast('Login Successful!');showPage('home');
+ }catch(e){toast('Login হয়নি: '+e.message);}
+};
+window.logout=async()=>{
+ try{await signOut(auth);toast('Logout Successful!');}
+ catch(e){toast(e.message);}
+};
+window.fileCase=async()=>{
+ if(!currentUser){toast('আগে Login করো!');return;}
+ const title=$('caseTitle').value.trim();
+ const defendant=$('defendant').value.trim();
+ const description=$('description').value.trim();
+ if(!title||!defendant||!description){toast('সব ঘর পূরণ করো!');return;}
+ try{
+  await addDoc(collection(db,'cases'),{
+   title,defendant,description,
+   plaintiff:currentProfile?.username||'User',
+   plaintiffId:currentProfile?.publicId||currentUser.uid,
+   createdBy:currentUser.uid,status:'pending',
+   createdAt:serverTimestamp()
+  });
+  $('caseTitle').value='';$('defendant').value='';$('description').value='';
+  toast('মামলা জমা হয়েছে! Judge দেখবেন।');loadMyCases();
+ }catch(e){toast('মামলা জমা হয়নি: '+e.message);}
+};
+function caseCard(c,id,judge=false){
+ const status=safe(c.status||'pending');
+ return `<div class="case-card">
+ <div class="case-top"><h3>${safe(c.title)}</h3><span class="status ${status}">${status.toUpperCase()}</span></div>
+ <p>${safe(c.description)}</p>
+ <p class="muted">বাদী: ${safe(c.plaintiff)} · অভিযুক্ত: ${safe(c.defendant)}</p>
+ <p class="muted">CASE ID: ${safe(id)}</p>
+ ${judge&&c.status==='pending'?`<button class="secondary" onclick="judgeUpdate('${id}','approved')">✓ APPROVE</button><button class="secondary danger" onclick="judgeUpdate('${id}','rejected')">✕ REJECT</button>`:''}
+ ${judge&&c.status==='approved'?`<button class="secondary" onclick="publishVerdict('${id}')">⚖ PUBLISH VERDICT</button>`:''}
+ </div>`;
+}
+window.judgeUpdate=async(id,status)=>{
+ if(currentUser?.uid!==JUDGE_UID)return toast('Permission denied!');
+ try{
+  await updateDoc(doc(db,'cases',id),{status});
+  toast('Case status updated!');
+  await renderJudge();await loadPublicCases();await loadMyCases();
+ }catch(e){toast(e.message);}
+};
+window.publishVerdict=async id=>{
+ if(currentUser?.uid!==JUDGE_UID)return toast('Permission denied!');
+ const verdict=prompt('চূড়ান্ত রায় লিখুন:');
+ if(!verdict?.trim())return;
+ try{
+  const c=allCases.find(x=>x.id===id);
+  await addDoc(collection(db,'verdicts'),{
+   caseId:id,title:c?.title||'Case',verdict:verdict.trim(),
+   published:true,createdAt:serverTimestamp()
+  });
+  await updateDoc(doc(db,'cases',id),{status:'closed'});
+  toast('রায় প্রকাশিত হয়েছে!');
+  await loadVerdicts();await renderJudge();
+ }catch(e){toast(e.message);}
+};
+async function loadMyCases(){
+ if(!currentUser)return;
+ try{
+  const snap=await getDocs(query(collection(db,'cases'),where('createdBy','==',currentUser.uid)));
+  const data=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('myCases').innerHTML=data.length?data.map(c=>caseCard(c,c.id)).join(''):'<div class="empty">তোমার এখনো কোনো মামলা নেই।</div>';
+ }catch(e){$('myCases').innerHTML='<div class="empty">মামলা লোড করা যায়নি।</div>';}
+}
+async function loadPublicCases(){
+ try{
+  const snap=await getDocs(query(collection(db,'cases'),where('status','in',['approved','live','upcoming','closed'])));
+  allCases=snap.docs.map(d=>({id:d.id,...d.data()}));renderCases();
+ }catch(e){$('publicCases').innerHTML='<div class="empty">মামলা লোড করা যায়নি। Firestore Rules পরীক্ষা করো।</div>';}
+}
+window.renderCases=()=>{
+ const term=($('searchBox')?.value||'').toLowerCase();
+ const data=allCases.filter(c=>[c.title,c.id,c.plaintiff,c.defendant].some(v=>String(v||'').toLowerCase().includes(term)));
+ $('publicCases').innerHTML=data.length?data.map(c=>caseCard(c,c.id)).join(''):'<div class="empty">কোনো মামলা পাওয়া যায়নি।</div>';
+};
+async function loadVerdicts(){
+ try{
+  const snap=await getDocs(query(collection(db,'verdicts'),where('published','==',true)));
+  const data=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('verdictList').innerHTML=data.length?data.map(v=>`
+   <div class="case-card"><h3>${safe(v.title)}</h3><p>${safe(v.verdict)}</p><p class="muted">CASE ID: ${safe(v.caseId)}</p></div>
+  `).join(''):'<div class="empty">এখনো কোনো রায় প্রকাশিত হয়নি।</div>';
+ }catch(e){$('verdictList').innerHTML='<div class="empty">রায় লোড করা যায়নি।</div>';}
+}
+async function renderJudge(){
+ if(currentUser?.uid!==JUDGE_UID){
+  $('judgeContent').innerHTML='<div class="empty">এই Chamber শুধু Chief Judge-এর জন্য।</div>';return;
+ }
+ try{
+  const snap=await getDocs(collection(db,'cases'));
+  allCases=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const pending=allCases.filter(c=>c.status==='pending');
+  const approved=allCases.filter(c=>c.status==='approved');
+  $('judgeContent').innerHTML=`
+   <div class="stats">
+    <div class="stat"><strong>${allCases.length}</strong><span>মোট মামলা</span></div>
+    <div class="stat"><strong>${pending.length}</strong><span>অপেক্ষমাণ</span></div>
+    <div class="stat"><strong>${approved.length}</strong><span>অনুমোদিত</span></div>
+   </div>
+   <div class="info-strip">Chief Judge, আদালতের কার্যক্রম আপনার নিয়ন্ত্রণে!</div>
+   <h3>📂 সকল মামলা</h3>
+   ${allCases.length?allCases.map(c=>caseCard(c,c.id,true)).join(''):'<div class="empty">কোনো মামলা জমা হয়নি।</div>'}
+  `;
+ }catch(e){$('judgeContent').innerHTML='<div class="empty">Dashboard error: '+safe(e.message)+'</div>';}
+}
+loadPublicCases();loadVerdicts();
+</script>
+</body>
+</html>
