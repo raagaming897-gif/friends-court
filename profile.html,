@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#210047">
+<title>FRIENDS COURT | My Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle at top,#54118c,#210047 55%,#100022);
+ color:#fff;font-family:'Hind Siliguri',sans-serif;min-height:100vh
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 5%;background:#16002feF;
+ border-bottom:2px solid #8d36d0;position:sticky;top:0
+}
+.brand{font-size:23px;font-weight:800;color:#ffd34e}
+.brand span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{
+ text-decoration:none;color:white;background:#35105d;
+ border:1px solid #7440a2;padding:8px 13px;border-radius:10px;
+ font-weight:700;font-size:13px
+}
+nav a.active{background:#ffd34e;color:#30004b}
+.container{width:min(900px,92%);margin:30px auto}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:36px;color:#ffd34e;margin:0}
+.hero p{color:#d9c2f3;margin:5px}
+.panel{
+ background:linear-gradient(145deg,#481080,#240047);
+ border:1px solid #a45bd3;border-radius:20px;
+ padding:22px;margin:17px 0;box-shadow:0 15px 40px #0005
+}
+.profile-head{display:flex;align-items:center;gap:17px}
+.avatar{
+ width:78px;height:78px;flex-shrink:0;border-radius:50%;
+ display:grid;place-items:center;font-size:38px;
+ background:linear-gradient(135deg,#ffe56c,#ff9b00);
+ border:3px solid white;color:#35105d
+}
+h2{color:#ffd34e;margin:0 0 14px;font-size:23px}
+.username{font-size:23px;font-weight:800}
+.muted{color:#d2bce9;font-size:13px;overflow-wrap:anywhere}
+.info{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:11px 0;border-bottom:1px solid #ffffff20
+}
+.info:last-child{border:0}
+.info strong{overflow-wrap:anywhere;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.stat{
+ background:#26004a;border:1px solid #9c55d1;
+ padding:20px;border-radius:15px;text-align:center
+}
+.stat strong{display:block;font-size:35px;color:#ffd34e}
+.stat span{color:#e5d4f6}
+label{display:block;margin:12px 0 5px;font-weight:600}
+input{
+ width:100%;padding:12px;color:white;background:#16002d;
+ border:1px solid #8652ad;border-radius:10px;outline:none
+}
+input:focus{border-color:#ffd34e}
+button{
+ border:0;border-radius:10px;padding:12px 18px;
+ background:linear-gradient(120deg,#ffe65c,#ff9b00);
+ color:#31004b;font-weight:800;cursor:pointer;margin-top:15px
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#45116d;color:white;border:1px solid #a45bd3}
+.danger{background:#74263e;color:white;border:1px solid #d15c7a}
+.message{margin-top:12px;color:#ffe477;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#bfa9d7}
+@media(max-width:600px){
+ header{align-items:flex-start;gap:10px;flex-direction:column}
+ .hero h1{font-size:29px}
+ .panel{padding:17px}
+ .stats{gap:9px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">⚖ FRIENDS <span>COURT</span></div>
+ <nav>
+  <a href="index.html">HOME</a>
+  <a href="courtroom.html">COURTROOM</a>
+  <a href="verdicts.html">VERDICTS</a>
+  <a href="profile.html" class="active">PROFILE</a>
+ </nav>
+</header>
+
+<main class="container">
+ <div class="hero">
+  <h1>👑 MY PROFILE</h1>
+  <p>তোমার Account এবং Courtroom Activity</p>
+ </div>
+
+ <section class="panel">
+  <div class="profile-head">
+   <div class="avatar">👤</div>
+   <div>
+    <div class="username" id="username">লোড হচ্ছে...</div>
+    <div class="muted" id="publicId">Public ID: ...</div>
+   </div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="info">
+    <span class="muted">Email Address</span>
+    <strong id="email">...</strong>
+   </div>
+   <div class="info">
+    <span class="muted">Account UID</span>
+    <strong id="uid">...</strong>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>⚖ তোমার মামলার হিসাব</h2>
+  <div class="stats">
+   <div class="stat">
+    <strong id="filedCount">—</strong>
+    <span>মামলা দিয়েছ</span>
+   </div>
+   <div class="stat">
+    <strong id="receivedCount">—</strong>
+    <span>মামলা খেয়েছ</span>
+   </div>
+  </div>
+  <p class="muted" id="caseMessage">
+   Firebase থেকে মামলার হিসাব আনা হচ্ছে...
+  </p>
+ </section>
+
+ <section class="panel">
+  <h2>🔐 Change Password</h2>
+  <p class="muted">নিরাপত্তার জন্য বর্তমান Password দিয়ে পরিচয় যাচাই করতে হবে।</p>
+
+  <label>বর্তমান Password</label>
+  <input id="currentPassword" type="password" autocomplete="current-password" placeholder="বর্তমান Password">
+
+  <label>নতুন Password</label>
+  <input id="newPassword" type="password" autocomplete="new-password" placeholder="নতুন Password (কমপক্ষে ৬ অক্ষর)">
+
+  <label>নতুন Password আবার লিখো</label>
+  <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="নতুন Password আবার লিখো">
+
+  <button id="changeButton" onclick="changePassword()">CHANGE PASSWORD</button>
+  <div class="message" id="passwordMessage"></div>
+ </section>
+
+ <section class="panel">
+  <h2>⚙ Account Settings</h2>
+  <p class="muted">এই ডিভাইস থেকে তোমার Account থেকে বের হয়ে যাবে।</p>
+  <button class="danger" onclick="logout()">LOGOUT</button>
+ </section>
+</main>
+
+<footer>
+ © 2026 FRIENDS COURT<br>
+Created by Rakan Ahmed Yazen
+</footer>
+
+<script type="module">
+import {initializeApp} from
+ "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signOut,
+ EmailAuthProvider,reauthenticateWithCredential,updatePassword
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc,collection,getDocs,query,where
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
+ authDomain:"friends-court.firebaseapp.com",
+ projectId:"friends-court",
+ storageBucket:"friends-court.firebasestorage.app",
+ messagingSenderId:"895639333622",
+ appId:"1:895639333622:web:f6b6d7cacacd124eb4dad7",
+ measurementId:"G-F1SSNTLWDX"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+
+function message(text){
+ $("passwordMessage").textContent=text;
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ currentUser=user;
+ await loadProfile(user);
+ await loadCaseStats(user);
+});
+
+async function loadProfile(user){
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  const profile=snap.exists()?snap.data():{};
+
+  $("username").textContent=profile.username||"Member";
+  $("publicId").textContent="Public ID: "+(profile.publicId||"Not available");
+  $("email").textContent=user.email||"Not available";
+  $("uid").textContent=user.uid;
+ }catch(error){
+  $("username").textContent="Profile load হয়নি";
+ }
+}
+
+async function loadCaseStats(user){
+ try{
+  const filedQuery=query(
+   collection(db,"cases"),
+   where("createdBy","==",user.uid)
+  );
+
+  const receivedQuery=query(
+   collection(db,"cases"),
+   where("defendantId","==",user.uid)
+  );
+
+  const [filed,received]=await Promise.all([
+   getDocs(filedQuery),
+   getDocs(receivedQuery)
+  ]);
+
+  $("filedCount").textContent=filed.size;
+  $("receivedCount").textContent=received.size;
+  $("caseMessage").textContent="তোমার Account-এর মামলার হিসাব আপডেট হয়েছে।";
+ }catch(error){
+  $("filedCount").textContent="—";
+  $("receivedCount").textContent="—";
+  $("caseMessage").textContent=
+   "মামলার হিসাব লোড হয়নি। Firestore Rules-এ defendantId access অনুমতি পরীক্ষা করতে হবে।";
+ }
+}
+
+window.changePassword=async()=>{
+ if(!currentUser)return;
+
+ const oldPassword=$("currentPassword").value;
+ const newPassword=$("newPassword").value;
+ const confirmPassword=$("confirmPassword").value;
+
+ if(!oldPassword||!newPassword||!confirmPassword){
+  message("সব Password-এর ঘর পূরণ করো।");
+  return;
+ }
+
+ if(newPassword.length<6){
+  message("নতুন Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+  return;
+ }
+
+ if(newPassword!==confirmPassword){
+  message("নতুন Password দুটি মিলছে না।");
+  return;
+ }
+
+ if(oldPassword===newPassword){
+  message("নতুন Password আগেরটির থেকে আলাদা দাও।");
+  return;
+ }
+
+ const button=$("changeButton");
+ button.disabled=true;
+ message("পরিচয় যাচাই হচ্ছে...");
+
+ try{
+  const credential=EmailAuthProvider.credential(
+   currentUser.email,oldPassword
+  );
+
+  await reauthenticateWithCredential(currentUser,credential);
+  await updatePassword(currentUser,newPassword);
+
+  $("currentPassword").value="";
+  $("newPassword").value="";
+  $("confirmPassword").value="";
+  message("Password সফলভাবে পরিবর্তন হয়েছে!");
+ }catch(error){
+  const errors={
+   "auth/invalid-credential":"বর্তমান Password সঠিক নয়।",
+   "auth/wrong-password":"বর্তমান Password সঠিক নয়।",
+   "auth/weak-password":"নতুন Password আরও শক্তিশালী করো।",
+   "auth/requires-recent-login":"আবার Login করে Password পরিবর্তন করো।"
+  };
+  message(errors[error.code]||"Password পরিবর্তন হয়নি: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
+};
+
+window.logout=async()=>{
+ try{
+  await signOut(auth);
+  location.replace("login.html");
+ }catch(error){
+  alert("Logout হয়নি: "+error.message);
+ }
+};
+</script>
+</body>
+</html>
