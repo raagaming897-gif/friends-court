@@ -34,6 +34,7 @@ body{
 }
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
+
 .navbar{
   min-height:76px;
   padding:12px 5%;
@@ -99,6 +100,7 @@ button{font-family:inherit;cursor:pointer}
   border-radius:9px;padding:9px 12px;
   font-size:20px;
 }
+
 .hero-wrap{
   background:
     radial-gradient(circle at 12% 20%,#71469a 0,transparent 28%),
@@ -285,6 +287,7 @@ button{font-family:inherit;cursor:pointer}
   transform:rotate(8deg);
   box-shadow:0 8px 20px #0003;
 }
+
 .section{
   width:min(1160px,90%);
   margin:38px auto;
@@ -539,7 +542,7 @@ footer strong{color:var(--gold)}
   flex-wrap:wrap;margin-bottom:14px;
 }
 .footer-links a{color:#eee;font-weight:800}
-#loadingMessage{color:#8a7b94}
+
 @media(max-width:850px){
   .hero{grid-template-columns:1fr}
   .hero-art{min-height:270px}
@@ -650,7 +653,7 @@ footer strong{color:var(--gold)}
         <span>RECENT</span>
       </div>
       <div class="case-content" id="latestCase">
-        <div class="empty-state" id="loadingMessage">মামলা লোড হচ্ছে...</div>
+        <div class="empty-state">মামলা লোড হচ্ছে...</div>
       </div>
     </div>
 
@@ -724,9 +727,7 @@ import {
   getDoc,
   getDocs,
   query,
-  where,
-  orderBy,
-  limit
+  where
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -745,6 +746,8 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 
+let homeLoading = false;
+
 function safe(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
@@ -757,12 +760,15 @@ function safe(value){
 
 function validPhoto(value){
   if(typeof value !== "string") return "";
+
   try{
     const url = new URL(value);
+
     if(url.protocol === "https:" || url.protocol === "http:"){
       return url.href;
     }
   }catch(error){}
+
   return "";
 }
 
@@ -773,15 +779,21 @@ function initials(name){
 
 function avatarHTML(name,photo){
   const url = validPhoto(photo);
+
   if(url){
-    return `<img src="${safe(url)}" alt="${safe(name)}"
-      onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initials(name)}</div>'">`;
+    return `<img
+      src="${safe(url)}"
+      alt="${safe(name)}"
+      onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initials(name)}</div>'"
+    >`;
   }
+
   return `<div class="avatar-fallback">${initials(name)}</div>`;
 }
 
 function getPhoto(profile){
   if(!profile) return "";
+
   return profile.profilePicture ||
          profile.photoURL ||
          profile.photoUrl ||
@@ -789,10 +801,26 @@ function getPhoto(profile){
          "";
 }
 
+function getTimestamp(data){
+  const value = data?.createdAt;
+
+  if(value?.toMillis) return value.toMillis();
+  if(value?.seconds) return value.seconds * 1000;
+
+  if(value instanceof Date) return value.getTime();
+
+  if(typeof value === "number") return value;
+
+  return 0;
+}
+
 function getDate(data){
-  if(data?.createdAt?.toDate){
-    return data.createdAt.toDate().toLocaleDateString("bn-BD");
+  const timestamp = getTimestamp(data);
+
+  if(timestamp){
+    return new Date(timestamp).toLocaleDateString("bn-BD");
   }
+
   return "তারিখ পাওয়া যায়নি";
 }
 
@@ -803,11 +831,44 @@ function statusText(status){
     upcoming:"শিগগিরই",
     closed:"সমাপ্ত"
   };
+
   return labels[status] || "প্রকাশিত";
+}
+
+function showFirebaseError(error){
+  console.error("Firebase error:",error);
+
+  const code = error?.code || "unknown";
+
+  const messages = {
+    "permission-denied":"Firebase Rules এই ডেটা পড়ার অনুমতি দিচ্ছে না।",
+    "unavailable":"Firebase সার্ভার আপাতত পাওয়া যাচ্ছে না। ইন্টারনেট পরীক্ষা করো।",
+    "failed-precondition":"Firestore-এর কোনো প্রয়োজনীয় Index বা শর্ত পূরণ হয়নি।",
+    "unauthenticated":"এই ডেটা পড়তে লগইন প্রয়োজন।",
+    "resource-exhausted":"Firebase-এর সাময়িক সীমা অতিক্রম হয়েছে।",
+    "network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করো।"
+  };
+
+  $("latestCase").innerHTML = `
+    <div class="empty-state">
+      ${safe(messages[code] || "মামলা লোড করা যায়নি।")}
+      <br><br>
+      <strong>Error: ${safe(code)}</strong>
+    </div>
+  `;
+
+  $("trendingCases").innerHTML = `
+    <div class="empty-state">
+      Trending Cases লোড করা যায়নি।
+      <br>
+      <strong>${safe(code)}</strong>
+    </div>
+  `;
 }
 
 async function getUserProfile(uid){
   if(!uid) return null;
+
   try{
     const snap = await getDoc(doc(db,"users",uid));
     return snap.exists() ? snap.data() : null;
@@ -819,6 +880,7 @@ async function getUserProfile(uid){
 
 function personHTML(role,name,publicId,photo){
   const displayName = name || "Court Member";
+
   return `
     <div class="person">
       ${avatarHTML(displayName,photo)}
@@ -832,8 +894,10 @@ function personHTML(role,name,publicId,photo){
 }
 
 async function prepareCase(item){
-  const plaintiffProfile = await getUserProfile(item.createdBy);
-  const defendantProfile = await getUserProfile(item.defendantId);
+  const [plaintiffProfile,defendantProfile] = await Promise.all([
+    getUserProfile(item.createdBy),
+    getUserProfile(item.defendantId)
+  ]);
 
   const plaintiffName =
     plaintiffProfile?.username || item.plaintiff || "Court Member";
@@ -843,13 +907,22 @@ async function prepareCase(item){
 
   return {
     ...item,
+
     plaintiffName,
+
     plaintiffPublicId:
-      plaintiffProfile?.publicId || item.plaintiffId || "Not available",
+      plaintiffProfile?.publicId ||
+      item.plaintiffId ||
+      "Not available",
+
     plaintiffPhoto:getPhoto(plaintiffProfile),
+
     defendantName,
+
     defendantPublicId:
-      defendantProfile?.publicId || "Not available",
+      defendantProfile?.publicId ||
+      "Not available",
+
     defendantPhoto:getPhoto(defendantProfile)
   };
 }
@@ -863,12 +936,19 @@ function renderLatest(item){
 
   $("latestCase").innerHTML = `
     <div class="case-card">
+
       <div class="case-top">
-        <div class="case-title">${safe(item.title || "Untitled Case")}</div>
-        <span class="case-status">${safe(statusText(item.status))}</span>
+        <div class="case-title">
+          ${safe(item.title || "Untitled Case")}
+        </div>
+
+        <span class="case-status">
+          ${safe(statusText(item.status))}
+        </span>
       </div>
 
       <div class="people">
+
         ${personHTML(
           "PLAINTIFF / বাদী",
           item.plaintiffName,
@@ -882,14 +962,18 @@ function renderLatest(item){
           item.defendantPublicId,
           item.defendantPhoto
         )}
+
       </div>
 
-      <p class="case-description">${safe(item.description || "")}</p>
+      <p class="case-description">
+        ${safe(item.description || "")}
+      </p>
 
       <div class="case-bottom">
         <span>📅 ${safe(getDate(item))}</span>
         <a href="courtroom.html" class="small-link">Open Case →</a>
       </div>
+
     </div>
   `;
 }
@@ -903,29 +987,49 @@ function renderTrending(items){
 
   $("trendingCases").innerHTML = items.map((item,index)=>`
     <div class="trend-card">
+
       <div class="trend-number">${index+1}</div>
+
       <div class="trend-info">
-        <strong>${safe(item.title || "Untitled Case")}</strong>
+        <strong>
+          ${safe(item.title || "Untitled Case")}
+        </strong>
+
         <small>
           ${safe(item.plaintiff || "Member")}
           vs
           ${safe(item.defendant || "Member")}
         </small>
       </div>
+
       <span class="trend-badge">
         ${item.status === "live" ? "LIVE" : "CASE"}
       </span>
+
     </div>
   `).join("");
 }
 
 async function loadHome(){
+  if(homeLoading) return;
+
+  homeLoading = true;
+
   try{
+    /*
+      এখানে orderBy() এবং limit() ব্যবহার করা হয়নি।
+      তাই আগের Composite Index-সংক্রান্ত সমস্যা এড়ানো যাবে।
+      ডেটা পাওয়ার পর JavaScript দিয়ে সাজানো হবে।
+    */
+
     const publicCasesQuery = query(
       collection(db,"cases"),
-      where("status","in",["approved","live","upcoming","closed"]),
-      orderBy("createdAt","desc"),
-      limit(30)
+      where("status","in",[
+        "approved",
+        "live",
+        "upcoming",
+        "closed"
+      ])
     );
 
     const casesSnapshot = await getDocs(publicCasesQuery);
@@ -935,8 +1039,14 @@ async function loadHome(){
       ...item.data()
     }));
 
-    $("totalCases").textContent = casesSnapshot.size;
+    // Latest first
+    cases.sort((a,b)=>{
+      return getTimestamp(b)-getTimestamp(a);
+    });
 
+    $("totalCases").textContent = cases.length;
+
+    // Latest case
     const latest = cases[0] || null;
 
     if(latest){
@@ -946,66 +1056,89 @@ async function loadHome(){
       renderLatest(null);
     }
 
+    // Trending cases
     const trending = [...cases].sort((a,b)=>{
+
       const voteA = Number(a.votesCount || 0);
       const voteB = Number(b.votesCount || 0);
-      if(voteA !== voteB) return voteB-voteA;
+
+      if(voteA !== voteB){
+        return voteB-voteA;
+      }
+
       const liveA = a.status === "live" ? 1 : 0;
       const liveB = b.status === "live" ? 1 : 0;
-      if(liveA !== liveB) return liveB-liveA;
-      return (b.createdAt?.toMillis?.() || 0) -
-             (a.createdAt?.toMillis?.() || 0);
+
+      if(liveA !== liveB){
+        return liveB-liveA;
+      }
+
+      return getTimestamp(b)-getTimestamp(a);
+
     }).slice(0,4);
 
     renderTrending(trending);
 
-    // Member count
+    // Total members
     try{
-      const membersSnapshot = await getDocs(collection(db,"users"));
-      $("totalMembers").textContent = membersSnapshot.size;
+      const membersSnapshot = await getDocs(
+        collection(db,"users")
+      );
+
+      $("totalMembers").textContent =
+        membersSnapshot.size;
+
     }catch(error){
-      $("totalMembers").textContent = "—";
       console.warn("Member count unavailable:",error);
+      $("totalMembers").textContent = "—";
     }
 
     // Voting is not connected yet.
     $("totalVotes").textContent = "Coming Soon";
 
-    // Fun level is a display label based on published case activity.
+    // Fun level
     const count = cases.length;
+
     let level = "Warming Up";
-    if(count >= 20) level = "MAX 🔥";
-    else if(count >= 10) level = "High 🔥";
-    else if(count >= 5) level = "Growing";
+
+    if(count >= 20){
+      level = "MAX 🔥";
+    }else if(count >= 10){
+      level = "High 🔥";
+    }else if(count >= 5){
+      level = "Growing";
+    }
+
     $("funLevel").textContent = level;
 
   }catch(error){
-    console.error("Home loading error:",error);
-    $("latestCase").innerHTML =
-      '<div class="empty-state">মামলা লোড করা যায়নি। Firebase Rules বা Index পরীক্ষা করো।</div>';
-    $("trendingCases").innerHTML =
-      '<div class="empty-state">Trending Cases লোড করা যায়নি।</div>';
+    showFirebaseError(error);
+
     $("totalCases").textContent = "—";
+    $("totalMembers").textContent = "—";
+
+  }finally{
+    homeLoading = false;
   }
 }
 
+// Mobile menu
 $("menuBtn").addEventListener("click",()=>{
   $("navLinks").classList.toggle("open");
 });
 
+// Close menu after navigation
 document.querySelectorAll("#navLinks a").forEach(link=>{
   link.addEventListener("click",()=>{
     $("navLinks").classList.remove("open");
   });
 });
 
-onAuthStateChanged(auth, user=>{
-  if(!user){
-    // Home page can be browsed without signing in.
-    // Login is required only for member actions.
-  }
+// Home page can be viewed without login.
+onAuthStateChanged(auth,()=>{
   loadHome();
 });
+
 </script>
 
 </body>
