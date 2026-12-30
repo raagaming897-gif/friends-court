@@ -87,8 +87,9 @@ import {
  GoogleAuthProvider,
  signInWithPopup,
  signOut,
- deleteUser,
  onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence,
  getAdditionalUserInfo
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -101,7 +102,6 @@ import {
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
 
 const firebaseConfig={
  apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
@@ -125,8 +125,9 @@ const signInBtn=document.getElementById("signInBtn");
 const statusBox=document.getElementById("status");
 
 let processing=false;
+let ready=false;
 
-function loading(message){
+function setLoading(message){
  signUpBtn.disabled=true;
  signInBtn.disabled=true;
  statusBox.textContent=message;
@@ -138,21 +139,24 @@ function enableButtons(){
 }
 
 function showError(error){
- console.error("FRIENDS COURT:",error);
+ console.error("FRIENDS COURT ERROR:",error);
 
+ const code=error.code || "unknown";
  const messages={
   "auth/unauthorized-domain":"এই Website Domain Firebase-এ অনুমোদিত নয়।",
   "auth/operation-not-allowed":"Firebase-এ Google Login চালু নেই।",
   "auth/network-request-failed":"Internet Connection পরীক্ষা করো।",
   "permission-denied":"Firestore Rules Profile তৈরি করতে বাধা দিচ্ছে।",
-  "auth/popup-blocked":"Chrome Popup Block করেছে। Popup Allow করো।",
-  "auth/popup-closed-by-user":"Google Login বন্ধ করা হয়েছে। আবার চেষ্টা করো।",
-  "auth/cancelled-popup-request":"আগের Login অনুরোধটি শেষ হতে দাও।"
+  "auth/popup-blocked":"Chrome Popup Block করেছে।",
+  "auth/popup-closed-by-user":"Google Login বন্ধ করা হয়েছে।",
+  "auth/cancelled-popup-request":"আগের Login অনুরোধটি শেষ হতে দাও।",
+  "auth/account-exists-with-different-credential":"এই Email অন্য Login পদ্ধতিতে যুক্ত আছে।",
+  "auth/internal-error":"Firebase-এর Internal Error হয়েছে।"
  };
 
  statusBox.textContent=
- messages[error.code] ||
- ("সমস্যা: "+(error.code || error.message || "Unknown Error"));
+  (messages[code] || "সমস্যা হয়েছে: "+(error.message || code))
+  +" [Error: "+code+"]";
 
  enableButtons();
  processing=false;
@@ -176,98 +180,111 @@ async function createUserProfile(user){
    createdAt:serverTimestamp()
   });
  }
+
 }
 
 async function finishLogin(user){
- loading("তোমার Profile প্রস্তুত হচ্ছে...");
 
- try{
-  await createUserProfile(user);
+ setLoading("তোমার Profile প্রস্তুত হচ্ছে...");
 
-  statusBox.textContent="সফল! Home Page খুলছে...";
+ await createUserProfile(user);
 
-  window.location.replace("./index.html");
+ statusBox.textContent="সফল! Home Page খুলছে...";
 
- }catch(error){
-  showError(error);
- }
+ window.location.replace("./index.html");
 }
 
-
-// নতুন অ্যাকাউন্ট তৈরি
 async function signUp(){
 
  if(processing)return;
-
  processing=true;
- loading("নতুন Google Account তৈরি হচ্ছে...");
+
+ setLoading("নতুন Google Account তৈরি হচ্ছে...");
 
  try{
+
+  await setPersistence(auth,browserLocalPersistence);
+
   const result=await signInWithPopup(auth,provider);
-  const user=result.user;
   const info=getAdditionalUserInfo(result);
 
-  if(!info || !info.isNewUser){
+  if(info && !info.isNewUser){
+
    await signOut(auth);
+
    processing=false;
    enableButtons();
+
    statusBox.textContent=
-    "এই Google Account দিয়ে আগে থেকেই FRIENDS COURT অ্যাকাউন্ট আছে। Log In করো।";
+    "এই অ্যাকাউন্ট আগে থেকেই আছে। Log In করো।";
+
    return;
   }
 
-  await finishLogin(user);
+  await finishLogin(result.user);
 
  }catch(error){
   showError(error);
  }
+
 }
 
-
-// পুরোনো অ্যাকাউন্টে প্রবেশ
 async function logIn(){
 
  if(processing)return;
-
  processing=true;
- loading("তোমার Google Account যাচাই হচ্ছে...");
+
+ setLoading("Google Account যাচাই হচ্ছে...");
 
  try{
+
+  await setPersistence(auth,browserLocalPersistence);
+
   const result=await signInWithPopup(auth,provider);
-  const user=result.user;
   const info=getAdditionalUserInfo(result);
 
   if(info && info.isNewUser){
 
-   await deleteUser(user);
    await signOut(auth);
 
    processing=false;
    enableButtons();
 
    statusBox.textContent=
-    "এই Google Account দিয়ে আগে অ্যাকাউন্ট তৈরি হয়নি। প্রথমে Sign Up করো।";
+    "এই Google Account দিয়ে আগে FRIENDS COURT ব্যবহার করা হয়নি। Sign Up করো।";
 
    return;
   }
 
-  await finishLogin(user);
+  await finishLogin(result.user);
 
  }catch(error){
   showError(error);
  }
+
 }
 
 signUpBtn.addEventListener("click",signUp);
 signInBtn.addEventListener("click",logIn);
 
 
-// আগে থেকেই Login থাকলে
+// আগে থেকেই Login থাকলে Home Page-এ পাঠাবে
 onAuthStateChanged(auth,async(user)=>{
+
+ ready=true;
+
  if(user && !processing){
+
   processing=true;
-  await finishLogin(user);
+
+  try{
+   await finishLogin(user);
+  }catch(error){
+   showError(error);
+  }
+
  }
+
 });
 
 </script>
