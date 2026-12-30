@@ -8,45 +8,178 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10091f;color:#fff;font-family:Arial,sans-serif}
-header{background:#21133b;border-bottom:2px solid #d6a83e;padding:17px 15px}
-.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:900;color:#f5c653}
+body{
+ margin:0;
+ background:#10091f;
+ color:#fff;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+header{
+ background:#21133b;
+ border-bottom:2px solid #d6a83e;
+ padding:17px 15px;
+}
+.top{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.logo{
+ font-size:21px;
+ font-weight:900;
+ color:#f5c653;
+}
 nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;font-size:13px}
+nav a{
+ color:#fff;
+ text-decoration:none;
+ font-size:13px;
+}
 nav a:hover{color:#f5c653}
-.container{max-width:1050px;margin:25px auto;padding:0 14px}
-.hero{text-align:center;padding:28px 15px;background:linear-gradient(135deg,#38205f,#1a1030);border:2px solid #d6a83e;border-radius:18px;margin-bottom:22px}
-.hero h1{color:#ffd15b;margin:0 0 9px;font-size:30px}
+.container{
+ max-width:1050px;
+ margin:25px auto;
+ padding:0 14px;
+}
+.hero{
+ text-align:center;
+ padding:28px 15px;
+ background:linear-gradient(135deg,#38205f,#1a1030);
+ border:2px solid #d6a83e;
+ border-radius:18px;
+ margin-bottom:22px;
+}
+.hero h1{
+ color:#ffd15b;
+ margin:0 0 9px;
+ font-size:30px;
+}
 .hero p{color:#ddd;margin:0}
-.card{background:#1c1430;border:1px solid #594276;border-radius:15px;padding:17px;margin-bottom:17px}
-h2{font-size:19px;color:#ffd15b;margin:0 0 15px}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #70578f;background:#10091f;color:white;margin:6px 0 10px;font-size:15px}
-button{border:0;border-radius:9px;padding:11px 15px;background:#eab943;color:#211332;font-weight:bold;cursor:pointer;margin:3px}
+.card{
+ background:#1c1430;
+ border:1px solid #594276;
+ border-radius:15px;
+ padding:17px;
+ margin-bottom:17px;
+}
+h2{
+ font-size:19px;
+ color:#ffd15b;
+ margin:0 0 15px;
+}
+input{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #70578f;
+ background:#10091f;
+ color:white;
+ margin:6px 0 10px;
+ font-size:15px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:11px 15px;
+ background:#eab943;
+ color:#211332;
+ font-weight:bold;
+ cursor:pointer;
+ margin:3px;
+}
 button.secondary{background:#44325e;color:white}
 button.danger{background:#a83d4c;color:white}
 button:disabled{opacity:.5;cursor:not-allowed}
-.person{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #423452}
+.person{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #423452;
+}
 .person:last-child{border-bottom:0}
-.avatar{width:47px;height:47px;border-radius:50%;object-fit:cover;background:#403052;border:2px solid #d6a83e;flex-shrink:0}
+.avatar{
+ width:47px;
+ height:47px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#403052;
+ border:2px solid #d6a83e;
+ flex-shrink:0;
+}
 .person-info{flex:1;min-width:0}
-.person-info strong{display:block;overflow-wrap:anywhere}
-.small{font-size:12px;color:#b9abc9;margin-top:5px}
+.person-info strong{
+ display:block;
+ overflow-wrap:anywhere;
+}
+.small{
+ font-size:12px;
+ color:#b9abc9;
+ margin-top:5px;
+}
 .status{font-size:12px;color:#e8c45e}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.chatbox{height:300px;overflow-y:auto;background:#10091f;border-radius:10px;padding:12px;margin:10px 0}
-.msg{padding:9px 12px;border-radius:12px;background:#35254e;margin:7px 0;max-width:85%;overflow-wrap:anywhere}
-.msg.mine{background:#76531e;margin-left:auto}
-.msg small{display:block;color:#d6c8df;font-size:10px;margin-top:5px}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+.chatbox{
+ height:300px;
+ overflow-y:auto;
+ background:#10091f;
+ border-radius:10px;
+ padding:12px;
+ margin:10px 0;
+}
+.msg{
+ padding:9px 12px;
+ border-radius:12px;
+ background:#35254e;
+ margin:7px 0;
+ max-width:85%;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+.msg.mine{
+ background:#76531e;
+ margin-left:auto;
+}
+.msg small{
+ display:block;
+ color:#d6c8df;
+ font-size:10px;
+ margin-top:5px;
+}
 #chatArea{display:none}
-.empty{color:#a99ab9;font-size:13px;padding:12px 0}
-.notice{font-size:12px;color:#c7b8d8;line-height:1.6}
-footer{text-align:center;padding:25px;color:#9586a7;font-size:12px}
-@media(max-width:650px){.layout{grid-template-columns:1fr}.hero h1{font-size:25px}}
+.empty{
+ color:#a99ab9;
+ font-size:13px;
+ padding:12px 0;
+}
+.notice{
+ font-size:12px;
+ color:#c7b8d8;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9586a7;
+ font-size:12px;
+}
+@media(max-width:650px){
+ .layout{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="top">
   <div class="logo">⚖ FRIENDS COURT</div>
@@ -61,6 +194,7 @@ footer{text-align:center;padding:25px;color:#9586a7;font-size:12px}
 </header>
 
 <main class="container">
+
  <section class="hero">
   <h1>👥 FRIENDS ZONE</h1>
   <p>বন্ধু খুঁজে নাও, Request পাঠাও এবং ব্যক্তিগতভাবে কথা বলো!</p>
@@ -68,32 +202,52 @@ footer{text-align:center;padding:25px;color:#9586a7;font-size:12px}
 
  <div class="card">
   <h2>🔎 Find Friends</h2>
-  <input id="searchInput" placeholder="Username অথবা Public ID লিখো">
+  <input
+   id="searchInput"
+   placeholder="Username অথবা Public ID লিখো"
+   autocomplete="off"
+  >
   <button id="searchBtn">Search Member</button>
-  <div id="searchResult" class="empty">কাউকে খুঁজতে Username অথবা Public ID লিখো।</div>
+  <div id="searchResult" class="empty">
+   কাউকে খুঁজতে Username অথবা Public ID লিখো।
+  </div>
  </div>
 
  <div class="layout">
+
   <section class="card">
    <h2>📩 Friend Requests</h2>
-   <div id="requests"><div class="empty">Loading...</div></div>
+   <div id="requests">
+    <div class="empty">Loading...</div>
+   </div>
   </section>
 
   <section class="card">
    <h2>👑 My Friends</h2>
-   <div id="friendsList"><div class="empty">Loading...</div></div>
+   <div id="friendsList">
+    <div class="empty">Loading...</div>
+   </div>
   </section>
+
  </div>
 
  <section class="card">
   <h2>💬 Private Inbox</h2>
-  <div id="inbox"><div class="empty">তোমার বন্ধুদের Chat এখানে দেখা যাবে।</div></div>
+  <div id="inbox">
+   <div class="empty">তোমার বন্ধুদের Chat এখানে দেখা যাবে।</div>
+  </div>
  </section>
 
  <section class="card" id="chatArea">
   <h2 id="chatTitle">Private Chat</h2>
   <div class="chatbox" id="messages"></div>
-  <input id="messageInput" placeholder="তোমার Message লিখো...">
+
+  <input
+   id="messageInput"
+   placeholder="তোমার Message লিখো..."
+   maxlength="1000"
+  >
+
   <button id="sendBtn">Send Message ➤</button>
   <button class="secondary" id="closeChat">Close Chat</button>
  </section>
@@ -101,22 +255,39 @@ footer{text-align:center;padding:25px;color:#9586a7;font-size:12px}
  <p class="notice">
   নিরাপত্তা: নিজের Password বা ব্যক্তিগত গোপন তথ্য কাউকে পাঠাবে না।
  </p>
+
 </main>
 
-<footer>FRIENDS COURT · Created by Rakan Ahmed Yazen</footer>
+<footer>
+ FRIENDS COURT · Created by Rakan Ahmed Yazen
+</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged
+ getAuth,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
- getFirestore,collection,doc,getDoc,getDocs,
- query,where,addDoc,setDoc,updateDoc,
- onSnapshot,serverTimestamp,orderBy
+ getFirestore,
+ collection,
+ doc,
+ getDoc,
+ getDocs,
+ query,
+ where,
+ setDoc,
+ updateDoc,
+ addDoc,
+ onSnapshot,
+ serverTimestamp,
+ orderBy
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyCoBY8lQ33VOX7hL0nXtlH4RUsxK_5KOt0",
@@ -140,29 +311,46 @@ let unsubscribers=[];
 
 const $=id=>document.getElementById(id);
 
+
 function escapeHTML(value=""){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
+
 function avatarHTML(profile){
  const url=profile?.profilePicture || profile?.photoURL || "";
+
  return url
   ? `<img class="avatar" src="${escapeHTML(url)}" alt="Profile">`
   : `<div class="avatar" style="display:grid;place-items:center">👤</div>`;
 }
 
+
 function showError(error){
  console.error(error);
- alert("কাজটি সম্পন্ন হয়নি। Firebase Rules বা Database সেটআপ পরীক্ষা করতে হবে।");
+ alert(
+  "কাজটি সম্পন্ন হয়নি। Firebase Rules বা Database সেটআপ পরীক্ষা করতে হবে।"
+ );
 }
+
 
 function chatIdFor(a,b){
  return [a,b].sort().join("_");
 }
 
+
+// =========================
+// AUTHENTICATION
+// =========================
+
 onAuthStateChanged(auth,async user=>{
+
  if(!user){
   location.replace("login.html");
   return;
@@ -171,18 +359,24 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
 
  try{
+
   const snap=await getDoc(doc(db,"users",user.uid));
+
   if(!snap.exists()){
    alert("তোমার Profile পাওয়া যায়নি।");
    return;
   }
 
   currentProfile=snap.data();
+
   startPage();
+
  }catch(error){
   showError(error);
  }
+
 });
+
 
 function startPage(){
  listenRequests();
@@ -190,7 +384,13 @@ function startPage(){
  listenInbox();
 }
 
+
+// =========================
+// FIND MEMBERS
+// =========================
+
 async function findMember(){
+
  const term=$("searchInput").value.trim();
  const result=$("searchResult");
 
@@ -202,6 +402,7 @@ async function findMember(){
  result.innerHTML='<div class="empty">Searching...</div>';
 
  try{
+
   let found=null;
 
   const usernameQuery=query(
@@ -212,17 +413,30 @@ async function findMember(){
   let snap=await getDocs(usernameQuery);
 
   if(!snap.empty){
-   found={id:snap.docs[0].id,...snap.docs[0].data()};
+
+   found={
+    id:snap.docs[0].id,
+    ...snap.docs[0].data()
+   };
+
   }else{
+
    const idQuery=query(
     collection(db,"users"),
     where("publicId","==",term)
    );
+
    snap=await getDocs(idQuery);
 
    if(!snap.empty){
-    found={id:snap.docs[0].id,...snap.docs[0].data()};
+
+    found={
+     id:snap.docs[0].id,
+     ...snap.docs[0].data()
+    };
+
    }
+
   }
 
   if(!found){
@@ -252,18 +466,29 @@ async function findMember(){
   const received=await getDocs(reverseQuery);
 
   const friendshipId=chatIdFor(currentUser.uid,found.id);
-  const friendship=await getDoc(doc(db,"friendships",friendshipId));
+
+  const friendship=await getDoc(
+   doc(db,"friendships",friendshipId)
+  );
 
   let action="";
 
   if(friendship.exists()){
+
    action='<span class="status">Already Friends ✓</span>';
+
   }else if(!sent.empty){
+
    action='<span class="status">Request Already Sent</span>';
+
   }else if(!received.empty){
+
    action='<span class="status">তোমার কাছে Request আছে।</span>';
+
   }else{
-   action=`<button id="sendRequestBtn">➕ Add Friend</button>`;
+
+   action='<button id="sendRequestBtn">➕ Add Friend</button>';
+
   }
 
   result.innerHTML=`
@@ -271,42 +496,71 @@ async function findMember(){
     ${avatarHTML(found)}
     <div class="person-info">
      <strong>${escapeHTML(found.username||"Member")}</strong>
-     <div class="small">ID: ${escapeHTML(found.publicId||"N/A")}</div>
+     <div class="small">
+      ID: ${escapeHTML(found.publicId||"N/A")}
+     </div>
      ${action}
     </div>
-   </div>`;
+   </div>
+  `;
 
   const sendBtn=$("sendRequestBtn");
+
   if(sendBtn){
    sendBtn.onclick=()=>sendRequest(found);
   }
 
  }catch(error){
+
   showError(error);
   result.textContent="Member Search করা যায়নি।";
+
  }
+
 }
 
+
+// =========================
+// SEND FRIEND REQUEST
+// =========================
+
 async function sendRequest(member){
+
  try{
-  await addDoc(collection(db,"friendRequests"),{
-   senderId:currentUser.uid,
-   senderName:currentProfile.username||"Member",
-   senderPublicId:currentProfile.publicId||"",
-   receiverId:member.id,
-   receiverName:member.username||"Member",
-   status:"pending",
-   createdAt:serverTimestamp()
-  });
+
+  // নির্দিষ্ট Request ID
+  const requestId=`${currentUser.uid}_${member.id}`;
+
+  await setDoc(
+   doc(db,"friendRequests",requestId),
+   {
+    senderId:currentUser.uid,
+    senderName:currentProfile.username||"Member",
+    senderPublicId:currentProfile.publicId||"",
+    receiverId:member.id,
+    receiverName:member.username||"Member",
+    status:"pending",
+    createdAt:serverTimestamp()
+   }
+  );
 
   alert("Friend Request পাঠানো হয়েছে!");
+
   findMember();
+
  }catch(error){
   showError(error);
  }
+
 }
 
+
+// =========================
+// LISTEN FRIEND REQUESTS
+// =========================
+
 function listenRequests(){
+
  const q=query(
   collection(db,"friendRequests"),
   where("receiverId","==",currentUser.uid),
@@ -314,6 +568,7 @@ function listenRequests(){
  );
 
  const unsub=onSnapshot(q,async snap=>{
+
   const area=$("requests");
 
   if(snap.empty){
@@ -324,68 +579,131 @@ function listenRequests(){
   area.innerHTML="";
 
   for(const item of snap.docs){
+
    const data=item.data();
-   const profileSnap=await getDoc(doc(db,"users",data.senderId));
-   const profile=profileSnap.exists()?profileSnap.data():{username:data.senderName};
+
+   const profileSnap=await getDoc(
+    doc(db,"users",data.senderId)
+   );
+
+   const profile=profileSnap.exists()
+    ? profileSnap.data()
+    : {username:data.senderName};
 
    const div=document.createElement("div");
+
    div.className="person";
+
    div.innerHTML=`
     ${avatarHTML(profile)}
     <div class="person-info">
      <strong>${escapeHTML(profile.username||"Member")}</strong>
-     <div class="small">ID: ${escapeHTML(profile.publicId||data.senderPublicId||"N/A")}</div>
+     <div class="small">
+      ID: ${escapeHTML(profile.publicId||data.senderPublicId||"N/A")}
+     </div>
      <button class="accept">Accept</button>
      <button class="danger reject">Reject</button>
-    </div>`;
+    </div>
+   `;
 
-   div.querySelector(".accept").onclick=()=>acceptRequest(item.id,data);
-   div.querySelector(".reject").onclick=()=>rejectRequest(item.id);
+   div.querySelector(".accept").onclick=()=>{
+    acceptRequest(item.id,data);
+   };
+
+   div.querySelector(".reject").onclick=()=>{
+    rejectRequest(item.id);
+   };
 
    area.appendChild(div);
+
   }
+
  },showError);
 
  unsubscribers.push(unsub);
+
 }
+
+
+// =========================
+// ACCEPT FRIEND REQUEST
+// =========================
 
 async function acceptRequest(requestId,data){
+
  try{
-  const friendshipId=chatIdFor(data.senderId,data.receiverId);
 
-  await setDoc(doc(db,"friendships",friendshipId),{
-   memberUids:[data.senderId,data.receiverId].sort(),
-   createdAt:serverTimestamp()
-  });
+  const friendshipId=chatIdFor(
+   data.senderId,
+   data.receiverId
+  );
 
-  await updateDoc(doc(db,"friendRequests",requestId),{
-   status:"accepted"
-  });
+  // Friendship document
+  await setDoc(
+   doc(db,"friendships",friendshipId),
+   {
+    memberUids:[
+     data.senderId,
+     data.receiverId
+    ].sort(),
+    createdAt:serverTimestamp()
+   }
+  );
+
+  // Update request status
+  await updateDoc(
+   doc(db,"friendRequests",requestId),
+   {
+    status:"accepted"
+   }
+  );
 
   alert("Friend Request Accepted!");
+
  }catch(error){
   showError(error);
  }
+
 }
+
+
+// =========================
+// REJECT FRIEND REQUEST
+// =========================
 
 async function rejectRequest(requestId){
+
  try{
-  await updateDoc(doc(db,"friendRequests",requestId),{
-   status:"rejected"
-  });
+
+  await updateDoc(
+   doc(db,"friendRequests",requestId),
+   {
+    status:"rejected"
+   }
+  );
+
  }catch(error){
   showError(error);
  }
+
 }
 
+
+// =========================
+// MY FRIENDS
+// =========================
+
 function listenFriends(){
+
  const q=query(
   collection(db,"friendships"),
   where("memberUids","array-contains",currentUser.uid)
  );
 
  const unsub=onSnapshot(q,async snap=>{
+
   const area=$("friendsList");
+
   area.innerHTML="";
 
   if(snap.empty){
@@ -394,44 +712,68 @@ function listenFriends(){
   }
 
   for(const item of snap.docs){
+
    const data=item.data();
-   const friendId=data.memberUids.find(id=>id!==currentUser.uid);
+
+   const friendId=data.memberUids.find(
+    id=>id!==currentUser.uid
+   );
+
    if(!friendId)continue;
 
-   const profileSnap=await getDoc(doc(db,"users",friendId));
+   const profileSnap=await getDoc(
+    doc(db,"users",friendId)
+   );
+
    if(!profileSnap.exists())continue;
 
    const profile=profileSnap.data();
+
    const div=document.createElement("div");
+
    div.className="person";
 
    div.innerHTML=`
     ${avatarHTML(profile)}
     <div class="person-info">
      <strong>${escapeHTML(profile.username||"Member")}</strong>
-     <div class="small">ID: ${escapeHTML(profile.publicId||"N/A")}</div>
+     <div class="small">
+      ID: ${escapeHTML(profile.publicId||"N/A")}
+     </div>
      <button class="chatBtn">Message</button>
-    </div>`;
+    </div>
+   `;
 
    div.querySelector(".chatBtn").onclick=()=>{
     openChat(friendId,profile.username||"Friend");
    };
 
    area.appendChild(div);
+
   }
+
  },showError);
 
  unsubscribers.push(unsub);
+
 }
 
+
+// =========================
+// PRIVATE INBOX
+// =========================
+
 function listenInbox(){
+
  const q=query(
   collection(db,"friendships"),
   where("memberUids","array-contains",currentUser.uid)
  );
 
  const unsub=onSnapshot(q,async snap=>{
+
   const area=$("inbox");
+
   area.innerHTML="";
 
   if(snap.empty){
@@ -440,15 +782,25 @@ function listenInbox(){
   }
 
   for(const item of snap.docs){
+
    const data=item.data();
-   const friendId=data.memberUids.find(id=>id!==currentUser.uid);
+
+   const friendId=data.memberUids.find(
+    id=>id!==currentUser.uid
+   );
+
    if(!friendId)continue;
 
-   const profileSnap=await getDoc(doc(db,"users",friendId));
+   const profileSnap=await getDoc(
+    doc(db,"users",friendId)
+   );
+
    if(!profileSnap.exists())continue;
 
    const profile=profileSnap.data();
+
    const div=document.createElement("div");
+
    div.className="person";
 
    div.innerHTML=`
@@ -457,46 +809,83 @@ function listenInbox(){
      <strong>${escapeHTML(profile.username||"Friend")}</strong>
      <div class="small">Private Conversation</div>
      <button class="openInbox">Open Chat</button>
-    </div>`;
+    </div>
+   `;
 
    div.querySelector(".openInbox").onclick=()=>{
     openChat(friendId,profile.username||"Friend");
    };
 
    area.appendChild(div);
+
   }
+
  },showError);
 
  unsubscribers.push(unsub);
+
 }
 
+
+// =========================
+// OPEN PRIVATE CHAT
+// =========================
+
 async function openChat(friendId,friendName){
- activeChatId=chatIdFor(currentUser.uid,friendId);
+
+ activeChatId=chatIdFor(
+  currentUser.uid,
+  friendId
+ );
 
  $("chatArea").style.display="block";
- $("chatTitle").textContent="💬 "+friendName;
- $("messages").innerHTML='<div class="empty">Loading messages...</div>';
 
- if(messageUnsubscribe)messageUnsubscribe();
+ $("chatTitle").textContent="💬 "+friendName;
+
+ $("messages").innerHTML=
+  '<div class="empty">Loading messages...</div>';
+
+ if(messageUnsubscribe){
+  messageUnsubscribe();
+ }
 
  const q=query(
-  collection(db,"privateChats",activeChatId,"messages"),
+  collection(
+   db,
+   "privateChats",
+   activeChatId,
+   "messages"
+  ),
   orderBy("createdAt","asc")
  );
 
  messageUnsubscribe=onSnapshot(q,snap=>{
+
   const area=$("messages");
+
   area.innerHTML="";
 
   if(snap.empty){
-   area.innerHTML='<div class="empty">এখনো কোনো Message নেই। প্রথম Message পাঠাও!</div>';
+
+   area.innerHTML=
+    '<div class="empty">এখনো কোনো Message নেই। প্রথম Message পাঠাও!</div>';
+
    return;
+
   }
 
   snap.forEach(item=>{
+
    const data=item.data();
+
    const div=document.createElement("div");
-   div.className="msg"+(data.senderId===currentUser.uid?" mine":"");
+
+   div.className=
+    "msg"+(
+     data.senderId===currentUser.uid
+      ?" mine"
+      :""
+    );
 
    const time=data.createdAt?.toDate
     ?data.createdAt.toDate().toLocaleString("bn-BD")
@@ -504,21 +893,38 @@ async function openChat(friendId,friendName){
 
    div.innerHTML=`
     ${escapeHTML(data.text||"")}
-    <small>${escapeHTML(data.senderName||"Member")} · ${escapeHTML(time)}</small>`;
+    <small>
+     ${escapeHTML(data.senderName||"Member")}
+     ·
+     ${escapeHTML(time)}
+    </small>
+   `;
 
    area.appendChild(div);
+
   });
 
   area.scrollTop=area.scrollHeight;
+
  },showError);
 
- $("chatArea").scrollIntoView({behavior:"smooth"});
+ $("chatArea").scrollIntoView({
+  behavior:"smooth"
+ });
+
 }
 
+
+// =========================
+// SEND PRIVATE MESSAGE
+// =========================
+
 async function sendMessage(){
+
  const text=$("messageInput").value.trim();
 
  if(!text||!activeChatId)return;
+
  if(text.length>1000){
   alert("Message সর্বোচ্চ 1000 অক্ষরের হতে পারবে।");
   return;
@@ -527,8 +933,14 @@ async function sendMessage(){
  $("sendBtn").disabled=true;
 
  try{
+
   await addDoc(
-   collection(db,"privateChats",activeChatId,"messages"),
+   collection(
+    db,
+    "privateChats",
+    activeChatId,
+    "messages"
+   ),
    {
     senderId:currentUser.uid,
     senderName:currentProfile.username||"Member",
@@ -538,31 +950,69 @@ async function sendMessage(){
   );
 
   $("messageInput").value="";
+
  }catch(error){
+
   showError(error);
+
  }finally{
+
   $("sendBtn").disabled=false;
+
  }
+
 }
 
-$("searchBtn").addEventListener("click",findMember);
-$("searchInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")findMember();
-});
 
-$("sendBtn").addEventListener("click",sendMessage);
-$("messageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
+// =========================
+// BUTTON EVENTS
+// =========================
 
-$("closeChat").addEventListener("click",()=>{
- $("chatArea").style.display="none";
- activeChatId=null;
- if(messageUnsubscribe){
-  messageUnsubscribe();
-  messageUnsubscribe=null;
+$("searchBtn").addEventListener(
+ "click",
+ findMember
+);
+
+$("searchInput").addEventListener(
+ "keydown",
+ e=>{
+  if(e.key==="Enter"){
+   findMember();
+  }
  }
-});
+);
+
+$("sendBtn").addEventListener(
+ "click",
+ sendMessage
+);
+
+$("messageInput").addEventListener(
+ "keydown",
+ e=>{
+  if(e.key==="Enter"){
+   sendMessage();
+  }
+ }
+);
+
+$("closeChat").addEventListener(
+ "click",
+ ()=>{
+
+  $("chatArea").style.display="none";
+
+  activeChatId=null;
+
+  if(messageUnsubscribe){
+   messageUnsubscribe();
+   messageUnsubscribe=null;
+  }
+
+ }
+);
+
 </script>
+
 </body>
 </html>
