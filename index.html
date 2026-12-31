@@ -747,6 +747,7 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 let homeLoading = false;
+let authChecked = false;
 
 function safe(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1016,12 +1017,6 @@ async function loadHome(){
   homeLoading = true;
 
   try{
-    /*
-      এখানে orderBy() এবং limit() ব্যবহার করা হয়নি।
-      তাই আগের Composite Index-সংক্রান্ত সমস্যা এড়ানো যাবে।
-      ডেটা পাওয়ার পর JavaScript দিয়ে সাজানো হবে।
-    */
-
     const publicCasesQuery = query(
       collection(db,"cases"),
       where("status","in",[
@@ -1039,14 +1034,12 @@ async function loadHome(){
       ...item.data()
     }));
 
-    // Latest first
     cases.sort((a,b)=>{
       return getTimestamp(b)-getTimestamp(a);
     });
 
     $("totalCases").textContent = cases.length;
 
-    // Latest case
     const latest = cases[0] || null;
 
     if(latest){
@@ -1056,7 +1049,6 @@ async function loadHome(){
       renderLatest(null);
     }
 
-    // Trending cases
     const trending = [...cases].sort((a,b)=>{
 
       const voteA = Number(a.votesCount || 0);
@@ -1079,7 +1071,6 @@ async function loadHome(){
 
     renderTrending(trending);
 
-    // Total members
     try{
       const membersSnapshot = await getDocs(
         collection(db,"users")
@@ -1093,10 +1084,8 @@ async function loadHome(){
       $("totalMembers").textContent = "—";
     }
 
-    // Voting is not connected yet.
     $("totalVotes").textContent = "Coming Soon";
 
-    // Fun level
     const count = cases.length;
 
     let level = "Warming Up";
@@ -1134,15 +1123,23 @@ document.querySelectorAll("#navLinks a").forEach(link=>{
   });
 });
 
-// Home page can be viewed without login.
+// AUTHENTICATION GUARD
+// Firebase প্রথমে Session যাচাই করবে।
+// Login না থাকলে Login Page খুলবে।
+// Login থাকলে Home Page-এর ডেটা লোড হবে।
+
 onAuthStateChanged(auth,(user)=>{
+
   if(!user){
     window.location.replace("./login.html");
     return;
   }
 
-  loadHome();
-});
+  if(!authChecked){
+    authChecked = true;
+    loadHome();
+  }
+
 });
 
 </script>
